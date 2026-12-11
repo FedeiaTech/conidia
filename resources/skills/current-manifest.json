@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 3,
+  "skills": [
+    {
+      "name": "conidia-cli",
+      "sourcePath": "skills/conidia-cli",
+      "packageDigest": "ba7d0f2702db475a54047e948f27c53bb1c1b9a30f50d7a985434042661b1f8a",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3931,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "7a1c0232ad60ae1d3ab29be0693127201ebcac459a7e8e8079e192d98b899548",
+          "textNormalizedSha256": "7a1c0232ad60ae1d3ab29be0693127201ebcac459a7e8e8079e192d98b899548",
+          "identitySha256": "7a1c0232ad60ae1d3ab29be0693127201ebcac459a7e8e8079e192d98b899548"
+        }
+      ]
+    },
+    {
+      "name": "conidia-computer-use",
+      "sourcePath": "skills/conidia-computer-use",
+      "packageDigest": "d60f127dc4259571afab0d39c0c2f1f73b142da12c2d81c2b88c207a9c774605",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3605,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "bd8a3cf922ee1c7ac3136e0cde2d87151c72c4a49dfd9b6006606ec90b48cfa5",
+          "textNormalizedSha256": "bd8a3cf922ee1c7ac3136e0cde2d87151c72c4a49dfd9b6006606ec90b48cfa5",
+          "identitySha256": "bd8a3cf922ee1c7ac3136e0cde2d87151c72c4a49dfd9b6006606ec90b48cfa5"
+        }
+      ]
+    },
+    {
+      "name": "conidia-emulator",
+      "sourcePath": "skills/conidia-emulator",
+      "packageDigest": "48de6766fc79235a6ce05db2f0c685da9ca04a2a72b3ade5795cb4382e1454a6",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3621,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "9ea988a985c2870b12652d628acbe27fe93e13d48749333f8d6e2c29e331c8c0",
+          "textNormalizedSha256": "9ea988a985c2870b12652d628acbe27fe93e13d48749333f8d6e2c29e331c8c0",
+          "identitySha256": "9ea988a985c2870b12652d628acbe27fe93e13d48749333f8d6e2c29e331c8c0"
+        }
+      ]
+    },
+    {
+      "name": "conidia-emulator-android",
+      "sourcePath": "skills/conidia-emulator-android",
+      "packageDigest": "3b17093013c04415264aecf6be40a3959f45aba5bce79dea66c6ff7db2af5106",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3512,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "bb954d044569b147b7c7d57364cfe3d331573b5b27f9fc9e73db9040022dc762",
+          "textNormalizedSha256": "bb954d044569b147b7c7d57364cfe3d331573b5b27f9fc9e73db9040022dc762",
+          "identitySha256": "bb954d044569b147b7c7d57364cfe3d331573b5b27f9fc9e73db9040022dc762"
+        }
+      ]
+    },
+    {
+      "name": "conidia-jira",
+      "sourcePath": "skills/conidia-jira",
+      "packageDigest": "b3923347eedc7e252e27e1c4fff74ab437f2c923ff9792b69705db3e2e9d4eb4",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3355,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "2f12bfe401d2696ef156f0cf2e23ec064d06703d367d53a6379044e73c130d29",
+          "textNormalizedSha256": "2f12bfe401d2696ef156f0cf2e23ec064d06703d367d53a6379044e73c130d29",
+          "identitySha256": "2f12bfe401d2696ef156f0cf2e23ec064d06703d367d53a6379044e73c130d29"
+        }
+      ]
+    },
+    {
+      "name": "conidia-linear",
+      "sourcePath": "skills/conidia-linear",
+      "packageDigest": "48a1a4d83e581dc783a24fc52f9018485c2a50eb229e60ec500fc40065fbf6dc",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3363,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "656ae6c3aa596312312adbaaa05c5325a1cb7c4a05d6907b15662254d512c1ba",
+          "textNormalizedSha256": "656ae6c3aa596312312adbaaa05c5325a1cb7c4a05d6907b15662254d512c1ba",
+          "identitySha256": "656ae6c3aa596312312adbaaa05c5325a1cb7c4a05d6907b15662254d512c1ba"
+        }
+      ]
+    },
+    {
+      "name": "conidia-per-workspace-env",
+      "sourcePath": "skills/conidia-per-workspace-env",
+      "packageDigest": "0e51573266ceb4cb73fe3aead4e9623c1b80b0861f579d620f0b5ba0dcf105b9",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3540,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "62a2f20a6c914842ef6e84ff757526d840b0252fdab7ba3ad842538fe6efcd90",
+          "textNormalizedSha256": "62a2f20a6c914842ef6e84ff757526d840b0252fdab7ba3ad842538fe6efcd90",
+          "identitySha256": "62a2f20a6c914842ef6e84ff757526d840b0252fdab7ba3ad842538fe6efcd90"
+        }
+      ]
+    },
+    {
+      "name": "conidia-plugin-authoring",
+      "sourcePath": "skills/conidia-plugin-authoring",
+      "packageDigest": "1f4b3621d87463d6e87c90b1b8956fca8128023556b24ae079b5dfe9be69d77a",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3606,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "2c7da91152baf7e602774c7bdc894b08283b2118533ac475528a5c9665cdd3e9",
+          "textNormalizedSha256": "2c7da91152baf7e602774c7bdc894b08283b2118533ac475528a5c9665cdd3e9",
+          "identitySha256": "2c7da91152baf7e602774c7bdc894b08283b2118533ac475528a5c9665cdd3e9"
+        }
+      ]
+    },
+    {
+      "name": "jira-tickets",
+      "sourcePath": "skills/jira-tickets",
+      "packageDigest": "f080d368760bb1bc53ca729329a7cba912f8f07745a5ce27d5578c597596d8b9",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3395,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "7503f536733f71ebf0030792f4ad4a961029ceb542e63ae4a26f4dc060936122",
+          "textNormalizedSha256": "7503f536733f71ebf0030792f4ad4a961029ceb542e63ae4a26f4dc060936122",
+          "identitySha256": "7503f536733f71ebf0030792f4ad4a961029ceb542e63ae4a26f4dc060936122"
+        }
+      ]
+    },
+    {
+      "name": "linear-tickets",
+      "sourcePath": "skills/linear-tickets",
+      "packageDigest": "69df5a4568c75a7bbdea5ee9cf9e2ac74fa4dc4887a866fd949c5e2df5873eeb",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3503,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "e2e6919445644ebea1055cc4f67c18001e21ce1f6cf198fe35471556649e78d1",
+          "textNormalizedSha256": "e2e6919445644ebea1055cc4f67c18001e21ce1f6cf198fe35471556649e78d1",
+          "identitySha256": "e2e6919445644ebea1055cc4f67c18001e21ce1f6cf198fe35471556649e78d1"
+        }
+      ]
+    },
+    {
+      "name": "orchestration",
+      "sourcePath": "skills/orchestration",
+      "packageDigest": "35d6b102ec47b87e01c6f53ee70f21ed1f74cac20c720d8c5a95656d1c27b35f",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 4480,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "d1413269c7bae4c76364882ef6287b7942fb4b3814e6502c1102b1f381245468",
+          "textNormalizedSha256": "d1413269c7bae4c76364882ef6287b7942fb4b3814e6502c1102b1f381245468",
+          "identitySha256": "d1413269c7bae4c76364882ef6287b7942fb4b3814e6502c1102b1f381245468"
+        }
+      ]
+    }
+  ]
+}

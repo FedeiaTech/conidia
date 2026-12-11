@@ -1,0 +1,229 @@
+/* Customizable sidebar banner. Palette lives here so the neon styles stay self-contained and upstream merges stay small. */
+[data-sidebar-banner] {
+  --banner-a: #1f6bff;
+  --banner-b: #00e5ff;
+  --banner-c: #8ffcff;
+  --banner-bg: #020a1a;
+  --banner-border: var(--banner-a);
+  --banner-gradient: linear-gradient(
+    90deg,
+    var(--banner-a),
+    var(--banner-b),
+    var(--banner-c),
+    var(--banner-b),
+    var(--banner-a)
+  );
+  --banner-glow-a: var(--banner-a);
+  --banner-glow-b: var(--banner-b);
+
+  container-type: inline-size;
+  flex-shrink: 0;
+  margin: 8px 10px 4px;
+  padding: 10px 8px 8px;
+  overflow: hidden;
+  border: 1px solid var(--banner-border);
+  border-radius: 8px;
+  background: var(--banner-bg);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--banner-border) 55%, transparent);
+  text-align: center;
+}
+
+[data-sidebar-banner][data-banner-style='retro'] {
+  --banner-a: #1fbf3a;
+  --banner-b: #7dff8a;
+  --banner-c: #1fbf3a;
+  --banner-bg: #020a04;
+  --banner-border: #1f6b2a;
+  --banner-gradient: linear-gradient(90deg, var(--banner-a), var(--banner-b), var(--banner-c));
+  --banner-glow-a: #1fbf3a;
+  --banner-glow-b: #1fbf3a;
+}
+
+[data-sidebar-banner][data-banner-style='retro']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgb(0 0 0 / 0.28) 3px
+  );
+}
+
+[data-sidebar-banner][data-banner-style='retro'] {
+  position: relative;
+}
+
+[data-sidebar-banner][data-banner-style='clean'] {
+  --banner-bg: transparent;
+  --banner-border: var(--sidebar-border, var(--border));
+  --banner-gradient: linear-gradient(
+    90deg,
+    var(--sidebar-foreground, var(--foreground)),
+    var(--muted-foreground),
+    var(--sidebar-foreground, var(--foreground))
+  );
+  --banner-glow-a: var(--muted-foreground);
+  --banner-glow-b: var(--muted-foreground);
+  box-shadow: none;
+}
+
+[data-sidebar-banner-art],
+[data-sidebar-banner-title] {
+  margin: 0;
+  overflow: hidden;
+  color: transparent;
+  background: var(--banner-gradient);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-sidebar-banner-art] {
+  font-family: var(--font-mono);
+  font-size: min(12px, calc(100cqw / (var(--banner-columns) * 0.62)));
+  line-height: 1.05;
+  white-space: pre;
+}
+
+[data-sidebar-banner-title] {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+[data-sidebar-banner-subtitle] {
+  margin-top: 6px;
+  color: var(--banner-b);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: none;
+  text-shadow: 0 0 6px color-mix(in srgb, var(--banner-b) 70%, transparent);
+  overflow-wrap: anywhere;
+}
+
+[data-sidebar-banner][data-banner-style='clean'] [data-sidebar-banner-subtitle] {
+  color: var(--muted-foreground);
+  text-shadow: none;
+}
+
+[data-sidebar-banner][data-banner-animation='glow'] [data-sidebar-banner-art],
+[data-sidebar-banner][data-banner-animation='glow'] [data-sidebar-banner-title] {
+  animation: sidebar-banner-glow 2.4s ease-in-out infinite alternate;
+}
+
+[data-sidebar-banner][data-banner-animation='flow'] [data-sidebar-banner-art],
+[data-sidebar-banner][data-banner-animation='flow'] [data-sidebar-banner-title] {
+  background-size: 300% 100%;
+  animation: sidebar-banner-flow 5s linear infinite;
+}
+
+@keyframes sidebar-banner-glow {
+  from {
+    filter: drop-shadow(0 0 2px var(--banner-glow-a)) drop-shadow(0 0 5px var(--banner-glow-b));
+  }
+  to {
+    filter: drop-shadow(0 0 4px var(--banner-glow-b)) drop-shadow(0 0 10px var(--banner-glow-a));
+  }
+}
+
+@keyframes sidebar-banner-flow {
+  to {
+    background-position: -300% 0;
+  }
+}
+
+:root[data-reduce-effects] [data-sidebar-banner] *,
+:root[data-reduce-effects] [data-sidebar-banner] {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sidebar-banner] * {
+    animation: none !important;
+  }
+}
+
+/* Bioluminescent: soft deep-sea panel, rounded light lettering in the app's own face, a spore drifting over the name. */
+[data-sidebar-banner][data-banner-style='bio'] {
+  position: relative;
+  border-radius: 16px;
+  --banner-bg: radial-gradient(ellipse 80% 120% at 50% 0%, #06224a, #020a1a 70%);
+  --banner-gradient: linear-gradient(90deg, #5aa8ff, #00e5ff, #b8fdff, #00e5ff, #5aa8ff);
+}
+
+[data-sidebar-banner][data-banner-style='bio'] [data-sidebar-banner-title] {
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 31px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: lowercase;
+  padding-left: 0.2em;
+}
+
+[data-sidebar-banner][data-banner-style='bio'] [data-sidebar-banner-subtitle] {
+  font-family: 'Manrope', var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}
+
+[data-sidebar-banner-spore] {
+  position: absolute;
+  top: 14px;
+  left: 10%;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff, #8ffcff 55%, transparent 75%);
+  box-shadow: 0 0 8px 2px #00e5ff;
+  pointer-events: none;
+  animation:
+    banner-spore-drift 9s ease-in-out infinite alternate,
+    banner-spore-bob 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes banner-spore-drift {
+  from {
+    left: 10%;
+  }
+  to {
+    left: 86%;
+  }
+}
+
+@keyframes banner-spore-bob {
+  from {
+    transform: translateY(-3px) scale(0.85);
+  }
+  to {
+    transform: translateY(26px) scale(1.15);
+  }
+}
+
+.conidia-lamp-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: conidia-flame-flicker 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes conidia-flame-flicker {
+  from {
+    transform: scale(1, 0.92) rotate(-2deg);
+  }
+  to {
+    transform: scale(0.94, 1.06) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conidia-lamp-flame {
+    animation: none;
+  }
+}

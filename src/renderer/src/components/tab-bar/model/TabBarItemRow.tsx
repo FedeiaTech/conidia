@@ -1,0 +1,273 @@
+import { memo } from 'react'
+import { useTranslation } from 'react-i18next'
+import { shallow } from 'zustand/shallow'
+import type { GitFileStatus } from '../../../../../shared/git/status/git-status-types'
+import type { OpenFile } from '../../../store/slices/editor/types/open-file'
+import SortableTab from '../terminal-tabs/SortableTab'
+import TerminalSortableTab from '../terminal-tabs/TerminalSortableTab'
+import EditorFileTab from '../editor-tabs/EditorFileTab'
+import BrowserTab from '../browser-tabs/BrowserTab'
+import type { DropIndicator } from '../strip/drop-indicator'
+import type { TabDragItemData } from '../../tab-group/drag/tab-drag-data'
+import { getTabDragLabel, resolveTerminalItemTab, type TabBarItem } from './tab-bar-item-model'
+import type { TabBarItemActions } from './use-tab-bar-item-actions'
+import {
+  useStructuredChatTabNaming,
+  useStructuredChatTabNamingFailure
+} from '@/runtime/native-chat/naming/structured-conversation-name'
+import { readStructuredChatSessionNamingOnTabHost } from '@/runtime/native-chat/naming/structured-chat-tab-name'
+import {
+  forkMarkedNameText,
+  forkSourceTooltipText
+} from '../../native-chat/fork/fork-marked-name-text'
+import { stripLeadingAgentTitleDecoration } from '../../../../../shared/agent-status/title/agent-title-decoration'
+import { defaultAgentChatLabel } from '../../../../../shared/agent-session/conversation-naming/agent-session-chat-label'
+import { useAppStore } from '../../../store/index'
+import {
+  useLiveTabLabel,
+  useLiveTerminalTabTitle
+} from '../../../store/keyed-subscriptions/use-keyed-store-hooks'
+import { agentTypeToIconAgent } from '../../../../../shared/agent-status/presentation/agent-type-icon-agent'
+import { formatSimulatorTabLabel } from '@/lib/simulator/tabs/simulator-tab-label'
+import { useTranslate } from '@/i18n/use-translate'
+
+// Why only values and `actions`: anything a tab draws must be a compared prop, or a skipped render shows it stale.
+type TabBarItemRowProps = {
+  item: TabBarItem
+  actions: TabBarItemActions
+  worktreeId: string
+  groupId: string
+  generatedTabTitlesEnabled: boolean
+  tabCount: number
+  hasTabsToLeft: boolean
+  hasTabsToRight: boolean
+  isActive: boolean
+  isExpanded: boolean
+  /** Live agent from the status projection so mid-chat harness switches update the tab icon without mutating layout. */
+  liveAgent?: string
+  dropIndicator: DropIndicator
+  includeTopTabBorder: boolean
+  canToggleViewMode: boolean
+  isChatView: boolean
+  /** Unified tab whose view mode the terminal tab toggles; absent when it has none. */
+  viewModeTabId: string | undefined
+  canDuplicate: boolean
+  canCloseSplitPane: boolean
+  /** This editor tab's own status, so a git status write re-renders only the tabs it changed. */
+  gitStatus: GitFileStatus | null
+}
+
+function TabBarItemRow({
+  item,
+  actions,
+  worktreeId,
+  groupId,
+  generatedTabTitlesEnabled,
+  tabCount,
+  hasTabsToLeft,
+  hasTabsToRight,
+  isActive,
+  isExpanded,
+  liveAgent,
+  dropIndicator,
+  includeTopTabBorder,
+  canToggleViewMode,
+  isChatView,
+  viewModeTabId,
+  canDuplicate,
+  canCloseSplitPane,
+  gitStatus
+}: TabBarItemRowProps): React.JSX.Element {
+  const t = useTranslate()
+  // Why: the tabs' labels come from `translate()`, which a skipped render would leave in the old language.
+  useTranslation()
+  const liveTerminalTitle = useLiveTerminalTabTitle(
+    item.type === 'terminal' ? item.id : null,
+    item.type === 'terminal' ? item.data.title : ''
+  )
+  const liveTabLabel = useLiveTabLabel(
+    item.type === 'agent-session' || item.type === 'simulator' ? item.unifiedTabId : null,
+    item.type === 'agent-session' || item.type === 'simulator' ? item.data.label : ''
+  )
+  const effectiveItem: TabBarItem =
+    item.type === 'terminal' && liveTerminalTitle !== item.data.title
+      ? { ...item, data: { ...item.data, title: liveTerminalTitle } }
+      : item.type === 'agent-session' && liveTabLabel !== item.data.label
+        ? { ...item, data: { ...item.data, label: liveTabLabel } }
+        : item.type === 'simulator' && liveTabLabel !== item.data.label
+          ? { ...item, data: { ...item.data, label: liveTabLabel } }
+          : item
+  const chatNaming = useStructuredChatTabNaming(
+    item.type === 'agent-session' ? item.data : undefined
+  )
+  const namingFailure = useStructuredChatTabNamingFailure(
+    item.type === 'agent-session' ? item.data : undefined
+  )
+  const conversationName = chatNaming.name
+  const dragData: TabDragItemData = {
+    kind: 'tab',
+    worktreeId,
+    groupId,
+    unifiedTabId: item.unifiedTabId,
+    visibleTabId: item.id,
+    tabType: item.type,
+    label: getTabDragLabel(effectiveItem, generatedTabTitlesEnabled, conversationName, t),
+    iconPath: item.type === 'editor' ? item.data.filePath : undefined,
+    color: item.type === 'terminal' ? (item.data.color ?? null) : null
+  }
+  const shared = {
+    isActive,
+    isPinned: item.isPinned,
+    hasTabsToRight,
+    hasTabsToLeft,
+    tabCount,
+    onTogglePin: () => actions.togglePinned(item),
+    onCloseSplitPane: canCloseSplitPane ? actions.closeSplitPane : undefined,
+    dragData,
+    dropIndicator,
+    includeTopTabBorder
+  }
+  const sortableTabProps = {
+    ...shared,
+    unifiedTabId: item.unifiedTabId,
+    groupId,
+    onClose: actions.close,
+    onCloseOthers: actions.closeOthers,
+    onCloseToRight: actions.closeToRight,
+    onCloseToLeft: actions.closeToLeft,
+    onSetCustomTitle: actions.setCustomTitle,
+    onSetTabColor: actions.setTabColor
+  }
+  if (effectiveItem.type === 'terminal') {
+    return (
+      <TerminalSortableTab
+        {...sortableTabProps}
+        tab={resolveTerminalItemTab(effectiveItem.data, generatedTabTitlesEnabled)}
+        canToggleViewMode={canToggleViewMode}
+        isChatView={isChatView}
+        onToggleViewMode={viewModeTabId ? () => actions.toggleViewMode(viewModeTabId) : undefined}
+        isExpanded={isExpanded}
+        onActivate={actions.activateTerminal}
+        onToggleExpand={actions.togglePaneExpand}
+      />
+    )
+  }
+  if (effectiveItem.type === 'agent-session') {
+    const effectiveAgent = liveAgent ?? effectiveItem.data.agentSessionAgent
+    const nativeChat = {
+      sessionId: effectiveItem.data.entityId,
+      agent: effectiveAgent
+    }
+    const chatTab = effectiveItem.data
+    const forkSourceId = chatNaming.forkSourceId
+    const fork = forkSourceId
+      ? {
+          markedTitle: forkMarkedNameText(
+            t,
+            chatTab.customLabel ??
+              stripLeadingAgentTitleDecoration(conversationName ?? chatTab.label)
+          ),
+          describeSource: () =>
+            forkSourceTooltipText(
+              t,
+              readStructuredChatSessionNamingOnTabHost(
+                chatTab,
+                forkSourceId,
+                useAppStore.getState()
+              ),
+              defaultAgentChatLabel(effectiveAgent)
+            )
+        }
+      : undefined
+    return (
+      <SortableTab
+        {...sortableTabProps}
+        tab={{
+          id: effectiveItem.id,
+          worktreeId,
+          title: conversationName ?? effectiveItem.data.label,
+          customTitle: effectiveItem.data.customLabel,
+          color: effectiveItem.data.color
+        }}
+        // Why: a chat records its provider, so its title or turn state must never re-identify it.
+        agent={agentTypeToIconAgent(nativeChat.agent)}
+        isExpanded={false}
+        onActivate={actions.activateAgentSession}
+        onToggleExpand={() => {}}
+        canSplitTerminal={false}
+        nativeChat={nativeChat}
+        // A tab the user named does not show the generated name, so neither does its failure.
+        namingFailure={effectiveItem.data.customLabel ? null : namingFailure}
+        fork={fork}
+      />
+    )
+  }
+  const closeScope = {
+    onCloseOthers: () => actions.closeOthers(effectiveItem.id),
+    onCloseToRight: () => actions.closeToRight(effectiveItem.id),
+    onCloseToLeft: () => actions.closeToLeft(effectiveItem.id)
+  }
+  if (effectiveItem.type === 'browser') {
+    return (
+      <BrowserTab
+        {...shared}
+        {...closeScope}
+        tab={effectiveItem.data}
+        onActivate={() => actions.activateBrowserTab(effectiveItem.id)}
+        onClose={() => actions.closeBrowserTab(effectiveItem.id)}
+        onDuplicate={
+          canDuplicate
+            ? () => actions.duplicateBrowserTab(effectiveItem.id, effectiveItem.unifiedTabId)
+            : undefined
+        }
+      />
+    )
+  }
+  const fileTabProps = {
+    ...shared,
+    ...closeScope,
+    gitStatus,
+    onActivate: () => actions.activateFile(effectiveItem.id),
+    onClose: () => actions.closeFile(effectiveItem.id),
+    onCloseAll: actions.closeAllFiles
+  }
+  if (effectiveItem.type === 'simulator') {
+    const simulatorLabel = formatSimulatorTabLabel(effectiveItem.data.label, t)
+    const simulatorFile: OpenFile & { tabId: string } = {
+      id: item.id,
+      tabId: item.id,
+      filePath: simulatorLabel,
+      relativePath: simulatorLabel,
+      worktreeId,
+      language: 'simulator',
+      isPreview: false,
+      isDirty: false,
+      mode: 'edit'
+    }
+    return <EditorFileTab {...fileTabProps} file={simulatorFile} onMakePermanent={() => {}} />
+  }
+  return (
+    <EditorFileTab
+      {...fileTabProps}
+      file={effectiveItem.data}
+      onMakePermanent={() =>
+        actions.makePreviewFilePermanent(effectiveItem.data.id, effectiveItem.data.tabId)
+      }
+    />
+  )
+}
+
+// Why field-by-field: the strip rebuilds every `item` and its `data` on any tab write, so identity never survives.
+function sameTabBarItemRowProps(previous: TabBarItemRowProps, next: TabBarItemRowProps): boolean {
+  const { item: previousItem, ...previousRest } = previous
+  const { item: nextItem, ...nextRest } = next
+  const { data: previousData, ...previousIdentity } = previousItem
+  const { data: nextData, ...nextIdentity } = nextItem
+  return (
+    shallow(previousRest, nextRest) &&
+    shallow(previousIdentity, nextIdentity) &&
+    shallow(previousData, nextData)
+  )
+}
+
+export default memo(TabBarItemRow, sameTabBarItemRowProps)

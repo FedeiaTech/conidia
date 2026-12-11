@@ -1,0 +1,4 @@
+{
+  "extends": "./.conidia/types/tsconfig.json",
+  "include": ["src"]
+}

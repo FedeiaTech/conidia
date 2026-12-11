@@ -1,0 +1,305 @@
+import {
+  isPluginCatalogAvailable,
+  listAvailablePluginCatalogs
+} from './plugin-catalog-availability'
+import {
+  OFFICIAL_MARKETPLACE_GIT_SOURCE,
+  isMarketplaceListingSupported,
+  isOfficialMarketplaceGitSource,
+  pluginMarketplaceGitSourceSchema,
+  type PluginMarketplaceEntry,
+  type PluginMarketplaceGitSource
+} from '../../../shared/plugins/catalog/plugin-marketplace'
+import type { PluginMarketplaceFetchResult } from './plugin-marketplace-fetch'
+import {
+  marketplaceSourceId,
+  PluginMarketplaceStore,
+  type PluginMarketplaceCachedSnapshot,
+  type PluginMarketplaceRegisteredSource
+} from './plugin-marketplace-store'
+import type { PluginImageCache } from '../media/plugin-image-cache'
+import {
+  cacheValidatedMarketplace,
+  pruneMarketplaceImageCache,
+  readMarketplaceSnapshots,
+  saveMarketplaceSnapshot
+} from './plugin-marketplace-provenance'
+import { CommunityMarketplaceSeed } from './plugin-community-marketplace-seed'
+import { COMMUNITY_MARKETPLACE_GIT_SOURCE } from '../../../shared/plugins/catalog/plugin-install-link'
+import { pluginMarketplaceErrorMessage } from './plugin-marketplace-error-message'
+import { sharedSourceRefresh } from './plugin-marketplace-shared-refresh'
+import {
+  pluginMarketplaceListing,
+  pluginMarketplaceSourceState,
+  type PluginMarketplaceListing,
+  type PluginMarketplaceSourceState
+} from './plugin-marketplace-projection'
+export type {
+  PluginMarketplaceListing,
+  PluginMarketplaceSourceState
+} from './plugin-marketplace-projection'
+
+type MarketplaceFetcher = (
+  source: PluginMarketplaceRegisteredSource
+) => Promise<PluginMarketplaceFetchResult>
+
+export class PluginMarketplaceService {
+  private readonly store: PluginMarketplaceStore
+  private readonly fetcher: MarketplaceFetcher
+  private readonly hostVersion: string | null
+  private readonly imageCache: PluginImageCache | null
+  private readonly refreshChains = new Map<string, Promise<PluginMarketplaceSourceState>>()
+  private readonly sourceErrors = new Map<string, string>()
+  private officialSeedPromise: Promise<PluginMarketplaceSourceState> | null = null
+  private officialSeedRequested = false
+  private readonly communitySeed: CommunityMarketplaceSeed
+
+  constructor(options: {
+    pluginsDataDir: string
+    fetcher?: MarketplaceFetcher
+    store?: PluginMarketplaceStore
+    /** Picks which of an entry's releases to offer; without it the newest is offered. */
+    hostVersion?: string
+    imageCache?: PluginImageCache
+  }) {
+    this.hostVersion = options.hostVersion ?? null
+    this.imageCache = options.imageCache ?? null
+    this.store = options.store ?? new PluginMarketplaceStore(options.pluginsDataDir)
+    this.fetcher =
+      options.fetcher ??
+      (async (source) => {
+        const { fetchPluginMarketplace } = await import('./plugin-marketplace-fetch')
+        return fetchPluginMarketplace(source)
+      })
+    this.communitySeed = new CommunityMarketplaceSeed(this.store, (source) =>
+      this.addSource(source)
+    )
+  }
+
+  async listSources(): Promise<PluginMarketplaceSourceState[]> {
+    await this.waitForOfficialSeed()
+    const sources = await listAvailablePluginCatalogs(this.store)
+    return Promise.all(
+      sources.map(async (source) => {
+        let error = this.sourceErrors.get(source.id)
+        const snapshot = await this.store.readSnapshot(source.id).catch((cause) => {
+          error = pluginMarketplaceErrorMessage(cause)
+          return null
+        })
+        return pluginMarketplaceSourceState(source, snapshot, error)
+      })
+    )
+  }
+
+  async addSource(source: PluginMarketplaceGitSource): Promise<PluginMarketplaceSourceState> {
+    const parsedSource = pluginMarketplaceGitSourceSchema.parse(source)
+    if (!isPluginCatalogAvailable(parsedSource)) {
+      throw new Error('This plugin catalog is not available.')
+    }
+    const sourceId = marketplaceSourceId(parsedSource)
+    const existing = (await this.store.listSources()).find((candidate) => candidate.id === sourceId)
+    const candidate: PluginMarketplaceRegisteredSource = existing ?? {
+      id: sourceId,
+      source: parsedSource,
+      addedAt: Date.now()
+    }
+    const fetched = await this.fetchAndValidate(candidate)
+    const registered = existing ?? (await this.store.addSource(parsedSource, candidate.addedAt))
+    try {
+      const snapshot = await saveMarketplaceSnapshot(
+        this.store,
+        registered,
+        fetched,
+        this.imageCache
+      )
+      this.sourceErrors.delete(registered.id)
+      return pluginMarketplaceSourceState(registered, snapshot)
+    } catch (error) {
+      if (!existing) {
+        await this.store.removeSource(registered.id).catch(() => undefined)
+      }
+      throw error
+    }
+  }
+
+  async removeSource(sourceId: string): Promise<boolean> {
+    const source = (await this.store.listSources()).find((candidate) => candidate.id === sourceId)
+    if (source && isOfficialMarketplaceGitSource(source.source.url)) {
+      throw new Error('the official marketplace is managed by Conidia and cannot be removed')
+    }
+    const removed = await this.store.removeSource(sourceId)
+    if (removed) {
+      this.sourceErrors.delete(sourceId)
+      this.refreshSourceShared.evict(sourceId)
+      void pruneMarketplaceImageCache(this.store, this.imageCache).catch(() => undefined)
+      if (this.officialSeedRequested) {
+        // Recover the managed source when a full profile frees a slot, without restart.
+        await this.seedOfficialSource().catch(() => undefined)
+      }
+    }
+    return removed
+  }
+
+  seedOfficialSource(): Promise<PluginMarketplaceSourceState> {
+    if (!isPluginCatalogAvailable(OFFICIAL_MARKETPLACE_GIT_SOURCE)) {
+      return Promise.reject(new Error('The official plugin catalog is not available.'))
+    }
+    this.officialSeedRequested = true
+    if (!this.officialSeedPromise) {
+      const seed = this.performOfficialSeed()
+      this.officialSeedPromise = seed
+      void seed.catch(() => {
+        if (this.officialSeedPromise === seed) {
+          // Store/full-list failures must permit later seeding attempts.
+          this.officialSeedPromise = null
+        }
+      })
+    }
+    return this.officialSeedPromise
+  }
+
+  /** Adds the community catalog once by default; see CommunityMarketplaceSeed. */
+  seedCommunitySource(now?: number): Promise<void> {
+    return isPluginCatalogAvailable(COMMUNITY_MARKETPLACE_GIT_SOURCE)
+      ? this.communitySeed.run(now)
+      : Promise.resolve()
+  }
+
+  async refreshSource(sourceId: string): Promise<PluginMarketplaceSourceState> {
+    const previous = this.refreshChains.get(sourceId) ?? Promise.resolve(null)
+    const refresh = previous.catch(() => null).then(() => this.performRefresh(sourceId))
+    this.refreshChains.set(sourceId, refresh)
+    try {
+      return await refresh
+    } finally {
+      if (this.refreshChains.get(sourceId) === refresh) {
+        this.refreshChains.delete(sourceId)
+      }
+    }
+  }
+
+  /** See sharedSourceRefresh: one update review's previews share one catalog fetch. */
+  readonly refreshSourceShared = sharedSourceRefresh((sourceId) => this.refreshSource(sourceId))
+
+  async refreshAll(): Promise<PluginMarketplaceSourceState[]> {
+    await this.waitForOfficialSeed()
+    const sources = await listAvailablePluginCatalogs(this.store)
+    return Promise.all(sources.map((source) => this.refreshSource(source.id)))
+  }
+
+  async listPlugins(): Promise<PluginMarketplaceListing[]> {
+    await this.waitForOfficialSeed()
+    return (await this.listCachedPlugins()).sort((left, right) =>
+      `${left.pluginKey}\0${left.marketplaceSourceId}`.localeCompare(
+        `${right.pluginKey}\0${right.marketplaceSourceId}`
+      )
+    )
+  }
+
+  /** Listings from the cached catalogs in catalog order, without waiting on any fetch. */
+  async listCachedPlugins(pluginKeys?: ReadonlySet<string>): Promise<PluginMarketplaceListing[]> {
+    const states = await readMarketplaceSnapshots(
+      await listAvailablePluginCatalogs(this.store),
+      this.store
+    )
+    return states.flatMap(({ source, snapshot }) =>
+      snapshot.marketplace.plugins
+        // Why: hide packs whose contribution kind this build no longer
+        // supports (themes/icons/skills) so users never reach a dead install.
+        .filter(
+          (entry) =>
+            (!pluginKeys || pluginKeys.has(entry.id)) &&
+            isMarketplaceListingSupported(entry.categories)
+        )
+        .flatMap((entry) => this.listingFromEntry(source, snapshot, entry))
+    )
+  }
+
+  async findPlugin(
+    marketplaceSourceId: string,
+    pluginKey: string
+  ): Promise<PluginMarketplaceListing | null> {
+    const source = (await listAvailablePluginCatalogs(this.store)).find(
+      (candidate) => candidate.id === marketplaceSourceId
+    )
+    if (!source) {
+      return null
+    }
+    const snapshot = await this.store.readSnapshot(source.id)
+    // Preview/install key lookups must reject unsupported packs too.
+    const entry = snapshot?.marketplace.plugins.find(
+      (plugin) => plugin.id === pluginKey && isMarketplaceListingSupported(plugin.categories)
+    )
+    return snapshot && entry ? this.listingFromEntry(source, snapshot, entry) : null
+  }
+
+  private async performRefresh(sourceId: string): Promise<PluginMarketplaceSourceState> {
+    const source = (await listAvailablePluginCatalogs(this.store)).find(
+      (candidate) => candidate.id === sourceId
+    )
+    if (!source) {
+      throw new Error(`unknown marketplace source: ${sourceId}`)
+    }
+    try {
+      const fetched = await this.fetchAndValidate(source)
+      const snapshot = await saveMarketplaceSnapshot(this.store, source, fetched, this.imageCache)
+      this.sourceErrors.delete(source.id)
+      return pluginMarketplaceSourceState(source, snapshot)
+    } catch (error) {
+      const cached = await this.store.readSnapshot(source.id).catch(() => null)
+      const message = pluginMarketplaceErrorMessage(error)
+      this.sourceErrors.set(source.id, message)
+      if (!cached) {
+        throw error
+      }
+      return pluginMarketplaceSourceState(source, cached, message)
+    }
+  }
+
+  private async performOfficialSeed(): Promise<PluginMarketplaceSourceState> {
+    const sources = await this.store.listSources()
+    const existing = sources.find(
+      ({ source }) =>
+        source.ref === OFFICIAL_MARKETPLACE_GIT_SOURCE.ref &&
+        isOfficialMarketplaceGitSource(source.url)
+    )
+    const source =
+      existing ?? (await this.store.addSource(OFFICIAL_MARKETPLACE_GIT_SOURCE, Date.now()))
+    const snapshot = await this.store.readSnapshot(source.id).catch(() => null)
+    if (snapshot) {
+      return pluginMarketplaceSourceState(source, snapshot)
+    }
+    try {
+      return await this.performRefresh(source.id)
+    } catch (error) {
+      // Keep official source configuration offline so later refreshes need no user-supplied URL.
+      const message = pluginMarketplaceErrorMessage(error)
+      this.sourceErrors.set(source.id, message)
+      return pluginMarketplaceSourceState(source, null, message)
+    }
+  }
+
+  private async waitForOfficialSeed(): Promise<void> {
+    await this.officialSeedPromise?.catch(() => undefined)
+    await this.communitySeed.settled()
+  }
+
+  private async fetchAndValidate(
+    source: PluginMarketplaceRegisteredSource
+  ): Promise<PluginMarketplaceFetchResult> {
+    return cacheValidatedMarketplace(source, await this.fetcher(source), this.imageCache)
+  }
+
+  private listingFromEntry(
+    source: PluginMarketplaceRegisteredSource,
+    snapshot: PluginMarketplaceCachedSnapshot,
+    entry: PluginMarketplaceEntry
+  ): PluginMarketplaceListing {
+    return pluginMarketplaceListing({
+      source,
+      snapshot,
+      entry,
+      hostVersion: this.hostVersion
+    })
+  }
+}

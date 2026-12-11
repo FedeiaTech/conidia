@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "pluginKey": "fedeiatech.conidia-github-vscode-theme",
+      "path": "fedeiatech.conidia-github-vscode-theme",
+      "contentHash": "8cae85582f1714c8dc4e6b6bd575a85f4e8737d3d1a4afb8352ab6c6719e41d5"
+    },
+    {
+      "pluginKey": "fedeiatech.conidia-vscode-default-themes",
+      "path": "fedeiatech.conidia-vscode-default-themes",
+      "contentHash": "ebdbcaea6519f9b16ca0cc1f6df0e23fa406d388ad8e20e5729429bf97f14f2e"
+    }
+  ]
+}

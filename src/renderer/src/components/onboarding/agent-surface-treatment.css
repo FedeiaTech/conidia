@@ -1,0 +1,32 @@
+[data-agent-surface-scroll] {
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin-inline: -4px;
+  padding: 4px;
+}
+
+[data-agent-surface-treatment] footer > button:first-child {
+  margin-left: -0.75rem;
+}
+
+[data-agent-surface-treatment] :is([data-agent-surface-card], footer button):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+[data-agent-surface-card][aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--foreground) 55%, transparent);
+  box-shadow: none;
+}
+
+.dark [data-agent-surface-card] {
+  background: color-mix(in srgb, var(--card) 75%, var(--accent));
+  border-color: rgb(255 255 255 / 15%);
+}
+
+.dark [data-agent-surface-card][aria-pressed='true'] {
+  border-color: rgb(255 255 255 / 70%);
+  box-shadow: 0 0 0 0.5px rgb(255 255 255 / 70%);
+}
+
+/* Static treatment of the conidia-site ocean background. */

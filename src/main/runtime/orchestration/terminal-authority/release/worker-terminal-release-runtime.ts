@@ -1,0 +1,30 @@
+import type { ConidiaRuntimeService } from '../../../conidia-runtime'
+import type { StructuredSessionSurfaceRuntime } from '../../../agent-session/lifecycle/structured-agent-session-close'
+
+export type WorkerTerminalReleaseRuntime = StructuredSessionSurfaceRuntime &
+  Pick<
+    ConidiaRuntimeService,
+    | 'forgetStructuredSessionMail'
+    | 'resolveOrchestrationWorkerServer'
+    | 'callOrchestrationWorkerServer'
+    | 'getOrchestrationFleetAgentStatusSnapshot'
+    | 'getOrchestrationDb'
+    | 'getExistingOrchestrationDb'
+    | 'showTerminal'
+    | 'resolveTerminalHandleByProcessIncarnation'
+    | 'getTerminalPaneKey'
+    | 'getTerminalHandleForPaneKey'
+    | 'getTerminalProcessIncarnation'
+    | 'getTerminalLivenessVerdict'
+    | 'checkTerminalAgentPresence'
+    | 'getOrchestrationDispatchAuthority'
+    | 'ensureStructuredAgentSessionHost'
+    | 'inspectTerminalProcessIncarnationLiveness'
+    | 'closeTerminal'
+    | 'isSetupTerminalRunning'
+    | 'getExactWorkerProviderSession'
+    | 'readTerminal'
+    | 'notifyMessageArrived'
+    | 'isWorkerAgentInTurn'
+    | 'sleptAgentHandleForPane'
+  >

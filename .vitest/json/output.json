@@ -1,0 +1,154 @@
+{
+  "numTotalTestSuites": 5,
+  "numPassedTestSuites": 1,
+  "numFailedTestSuites": 4,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 9,
+  "numPassedTests": 6,
+  "numFailedTests": 3,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796980385771,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["browser route partition identity"],
+          "fullName": "browser route partition identity keeps delimiter-containing components structurally distinct",
+          "status": "passed",
+          "title": "keeps delimiter-containing components structurally distinct",
+          "duration": 1.7775999999999783,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["browser route partition identity"],
+          "fullName": "browser route partition identity makes every identity component load-bearing",
+          "status": "passed",
+          "title": "makes every identity component load-bearing",
+          "duration": 0.5477000000000203,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["browser route partition identity"],
+          "fullName": "browser route partition identity pins the derived partition and fingerprint against silent relocation",
+          "status": "failed",
+          "title": "pins the derived partition and fingerprint against silent relocation",
+          "duration": 3.9003999999999905,
+          "failureMessages": [
+            "AssertionError: expected { …(2) } to deeply equal { …(2) }\n    at E:/Documentos/PROGRAMACION/.PROGRAMAS/CREADOS/Conidia/source/src/main/browser/routing/partitions/browser-route-identity.test.ts:53:57\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:1632:35\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:26\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3333:10)\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3318:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3276:10)\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3922:64"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["browser route partition identity"],
+          "fullName": "browser route partition identity scopes partition ownership to one conidia profile and one environment",
+          "status": "failed",
+          "title": "scopes partition ownership to one conidia profile and one environment",
+          "duration": 1.6850000000000023,
+          "failureMessages": [
+            "AssertionError: expected '2872fbbb5712e4450f6b4c31e58abadecdff2…' to be '2821c92c85c9724ddb6136aeeec266a84fc5a…' // Object.is equality\n    at E:/Documentos/PROGRAMACION/.PROGRAMAS/CREADOS/Conidia/source/src/main/browser/routing/partitions/browser-route-identity.test.ts:66:19\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:1632:35\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:26\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3333:10)\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3318:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3276:10)\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3922:64"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["browser route partition identity"],
+          "fullName": "browser route partition identity recognizes a route partition only as a whole name",
+          "status": "passed",
+          "title": "recognizes a route partition only as a whole name",
+          "duration": 0.22479999999998768,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["browser route partition identity"],
+          "fullName": "browser route partition identity rejects empty and unbounded identity components",
+          "status": "passed",
+          "title": "rejects empty and unbounded identity components",
+          "duration": 0.5738000000000056,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796980386013,
+      "endTime": 1796980386021.5737,
+      "status": "failed",
+      "message": "",
+      "name": "E:/Documentos/PROGRAMACION/.PROGRAMAS/CREADOS/Conidia/source/src/main/browser/routing/partitions/browser-route-identity.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["the managed Codex Interrupt hook"],
+          "fullName": "the managed Codex Interrupt hook reproduces the hash real Codex computed for the Interrupt hook",
+          "status": "failed",
+          "title": "reproduces the hash real Codex computed for the Interrupt hook",
+          "duration": 4.356400000000008,
+          "failureMessages": [
+            "AssertionError: expected 'sha256:ec69284111905f31285fd45b66c200…' to be 'sha256:78b430d1d7794c49e6d83a36964d40…' // Object.is equality\n    at E:/Documentos/PROGRAMACION/.PROGRAMAS/CREADOS/Conidia/source/src/main/codex/trust/hooks/codex-hook-event-hash.test.ts:23:49\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:1632:35\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:26\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3333:10)\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3318:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3276:10)\n    at file:///E:/.pnpm-store/v11/links/@/vitest/5.1.0/535379f3702c28ec497c8097d0214e98e5be856652d3eaf520c0a25e32cfb755/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3922:64"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["the SessionEnd hook"],
+          "fullName": "the SessionEnd hook reproduces the hash real Codex computed (sha256:9a8e5508f1534981f66caf8ad29fe27d669188ee71e2d6e3ef56d8e65390f578)",
+          "status": "passed",
+          "title": "reproduces the hash real Codex computed (sha256:9a8e5508f1534981f66caf8ad29fe27d669188ee71e2d6e3ef56d8e65390f578)",
+          "duration": 0.23120000000000118,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["the SessionEnd hook"],
+          "fullName": "the SessionEnd hook reproduces the hash real Codex computed (sha256:b4f5513d145df2d6d400f79b73a8f6e1a4eaa96484fbe4b793e802d7906e9e02)",
+          "status": "passed",
+          "title": "reproduces the hash real Codex computed (sha256:b4f5513d145df2d6d400f79b73a8f6e1a4eaa96484fbe4b793e802d7906e9e02)",
+          "duration": 0.1028999999999769,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796980386037,
+      "endTime": 1796980386041.3564,
+      "status": "failed",
+      "message": "",
+      "name": "E:/Documentos/PROGRAMACION/.PROGRAMAS/CREADOS/Conidia/source/src/main/codex/trust/hooks/codex-hook-event-hash.test.ts"
+    }
+  ]
+}

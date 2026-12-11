@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "conidia-cli": [
+      "7a1c0232ad60ae1d3ab29be0693127201ebcac459a7e8e8079e192d98b899548"
+    ],
+    "conidia-computer-use": [
+      "bd8a3cf922ee1c7ac3136e0cde2d87151c72c4a49dfd9b6006606ec90b48cfa5"
+    ],
+    "conidia-emulator": [
+      "9ea988a985c2870b12652d628acbe27fe93e13d48749333f8d6e2c29e331c8c0"
+    ],
+    "conidia-emulator-android": [
+      "bb954d044569b147b7c7d57364cfe3d331573b5b27f9fc9e73db9040022dc762"
+    ],
+    "conidia-jira": [
+      "2f12bfe401d2696ef156f0cf2e23ec064d06703d367d53a6379044e73c130d29"
+    ],
+    "conidia-linear": [
+      "656ae6c3aa596312312adbaaa05c5325a1cb7c4a05d6907b15662254d512c1ba"
+    ],
+    "conidia-per-workspace-env": [
+      "62a2f20a6c914842ef6e84ff757526d840b0252fdab7ba3ad842538fe6efcd90"
+    ],
+    "conidia-plugin-authoring": [
+      "2c7da91152baf7e602774c7bdc894b08283b2118533ac475528a5c9665cdd3e9"
+    ],
+    "jira-tickets": [
+      "0be31d17b3a504165b231b035600df03769d866ad365b72a869f0ba76cfa3d6a",
+      "2f13b90777fb222ac3aac51a5585d6b93d0f060a0e08bb358775fb84109bfd61",
+      "7503f536733f71ebf0030792f4ad4a961029ceb542e63ae4a26f4dc060936122",
+      "b43c253977a0930d51e27b454af14d5bd5c5e8cd44a0f1406908b47ad08cbb7c"
+    ],
+    "linear-tickets": [
+      "6c915c7fab93d7291bddedb19d9f8cb86db8868dfc37166cbcb41d2b7de1a9fe",
+      "752ff55c3d77c47f32627d6b33370492749a439240508a5c7623485c65159846",
+      "e2e6919445644ebea1055cc4f67c18001e21ce1f6cf198fe35471556649e78d1",
+      "ef298624024b44679bfdc96c7c48f132e0f4b158260c6664707f10438312ca8c"
+    ],
+    "orchestration": [
+      "76cf50dd1c102b7aaa4045198ade8be6c4f21385ecf6860890c19f50f4983981",
+      "ce16ea779956800f0664027cae97ea1df14a75a912d3136c29027bae3c1e63a3",
+      "d1413269c7bae4c76364882ef6287b7942fb4b3814e6502c1102b1f381245468",
+      "f3e4c24e754ce9342940f420a9793d1d1618ec53c3267adbe3417aeaf6220e14"
+    ]
+  }
+}
