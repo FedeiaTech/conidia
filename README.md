@@ -30,6 +30,8 @@ Type checks: `pnpm run tc:web`, `pnpm run tc:node`, `pnpm run tc:cli`. Lint: `pn
 
 Version 0.1.0. Windows is the tested platform. Artifacts and the Add-ons catalog are coming soon.
 
+New versions are published on the [releases page](https://github.com/FedeiaTech/conidia/releases), each with what it adds and fixes. Conidia lets you know when one is out, and installing it keeps your settings. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE), which keeps the notices of the code this project builds on.

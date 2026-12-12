@@ -20,6 +20,7 @@ import {
 import { agentHookServer } from '../agent-hooks/server/agent-hook-server'
 import { setRolloutInstallId } from '../updater/rollout/rollout-flags'
 import { initObservability } from '../observability/index'
+import { startReleaseChecks } from '../updates/release-check-startup'
 import { recordDurableCrashBreadcrumb } from '../crash-reporting/breadcrumbs/durable-crash-breadcrumb'
 import { reportPreviousHangDetection } from '../hang-watchdog/previous-hang-detection'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
@@ -108,6 +109,7 @@ export function initializeMainProcessObservers(store: Store): void {
   setRolloutInstallId(store.getSettings().telemetry?.installId ?? null)
   // Initialize the independent error-tracking sink before any IPC/runtime span; it enforces diagnostics/privacy gates internally.
   initObservability()
+  startReleaseChecks()
   recordDurableCrashBreadcrumb('main_process_lifecycle_started', {
     packaged: app.isPackaged,
     platform: process.platform

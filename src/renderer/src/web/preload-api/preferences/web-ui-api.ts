@@ -209,6 +209,8 @@ export function createWebUiApi(): WebUiApi {
     onOpenMarkdownFiles: () => noopUnsubscribe,
     consumePendingMarkdownFileOpens: () => Promise.resolve([]),
     onOpenSetupGuide: () => noopUnsubscribe,
+    // Release notices belong to the desktop app; the web client is served by whichever version runs it.
+    onReleaseCheck: () => noopUnsubscribe,
     // No desktop main process to push state changes; the web client re-reads via ui.get on interaction.
     onStateChanged: () => noopUnsubscribe,
     onToggleLeftSidebar: () => noopUnsubscribe,

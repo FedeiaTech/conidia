@@ -1,3 +1,4 @@
+import type { ReleaseCheckEvent } from '../../../shared/updates/release-check'
 import type { MarkdownDocument } from '../../../shared/file-listing/file-document'
 import type { BrowserTabCreateRequest } from '../../../shared/browser/workspaces/browser-tab-create-request'
 import { ipcRenderer } from 'electron'
@@ -59,6 +60,12 @@ export const uiStateAndMenuCommandsApi = {
     const listener = (_event: Electron.IpcRendererEvent) => callback()
     ipcRenderer.on('ui:openSetupGuide', listener)
     return () => ipcRenderer.removeListener('ui:openSetupGuide', listener)
+  },
+  onReleaseCheck: (callback: (event: ReleaseCheckEvent) => void): (() => void) => {
+    const listener = (_event: Electron.IpcRendererEvent, event: ReleaseCheckEvent) =>
+      callback(event)
+    ipcRenderer.on('ui:releaseCheck', listener)
+    return () => ipcRenderer.removeListener('ui:releaseCheck', listener)
   },
   onToggleLeftSidebar: (callback: () => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent) => callback()

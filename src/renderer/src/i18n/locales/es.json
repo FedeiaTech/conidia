@@ -1524,7 +1524,9 @@
     "reportIssue": "Informar de un problema",
     "contactSupport": "Contactar con soporte",
     "maximize": "Maximizar",
-    "applicationMenu": "Menú de la aplicación"
+    "applicationMenu": "Menú de la aplicación",
+    "checkForUpdates": "Buscar actualizaciones…",
+    "releaseNotes": "Notas de la versión"
   },
   "tray": {
     "openConidia": "Abrir Conidia",
@@ -22387,6 +22389,13 @@
         "address": "Dirección",
         "finish": "Finalizar"
       }
+    },
+    "updates": {
+      "viewReleases": "Ver versiones",
+      "available": "Conidia {{version}} está disponible",
+      "availableDescription": "Mirá las novedades y descargala desde la página de versiones. Tu configuración y tus proyectos se conservan al instalarla.",
+      "upToDate": "Ya tenés la última versión ({{version}}).",
+      "failed": "No se pudo buscar actualizaciones. Probá de nuevo más tarde."
     }
   },
   "dashboardPopout": {

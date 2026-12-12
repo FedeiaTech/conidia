@@ -1,5 +1,4 @@
-import { SUPPORT_EMAIL } from '../../shared/support-email'
-import { BrowserWindow, Menu, app, dialog, shell } from 'electron'
+import { BrowserWindow, Menu, app } from 'electron'
 import { formatKeybindingList } from '../../shared/keybindings/formatting'
 import { getEffectiveKeybindingsForAction } from '../../shared/keybindings/effective'
 import type { KeybindingActionId, KeybindingOverrides } from '../../shared/keybindings/types'
@@ -9,9 +8,8 @@ import { createAppMenuQuitItems, type AppMenuQuitHandlers } from './app-menu-qui
 import { createAppMenuReloadAndDevToolsItems } from './app-menu-reload-devtools-items'
 import { labeledAppMenuRole } from './labeled-app-menu-role'
 import { createAppWindowMenu } from './app-menu-window'
+import { createAppHelpMenu } from './app-menu-help'
 import { installAppMenuBarLabelsChannel } from './app-menu-bar'
-
-const PROJECT_URL = 'https://github.com/FedeiaTech/conidia'
 
 export type AppearanceMenuState = {
   showTasksButton: boolean
@@ -35,6 +33,7 @@ type RegisterAppMenuOptions = AppMenuQuitHandlers & {
     window?: Electron.BaseWindow | null
   ) => void
   onOpenSetupGuide: (window?: Electron.BaseWindow | null) => void
+  onCheckForUpdates: () => void
   onBeforeReload?: (options: { ignoreCache: boolean; webContentsId: number }) => void
   onZoomIn: () => void
   onZoomOut: () => void
@@ -261,45 +260,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
 
   const windowMenu = createAppWindowMenu(translateMain('menu.window', 'Window'), isMac)
 
-  const helpMenu: Electron.MenuItemConstructorOptions = {
-    label: translateMain('menu.help', 'Help'),
-    submenu: [
-      {
-        label: translateMain('menu.documentation', 'Documentation'),
-        click: () => void shell.openExternal(`${PROJECT_URL}#readme`)
-      },
-      {
-        label: translateMain('menu.reportIssue', 'Report an Issue'),
-        click: () => void shell.openExternal(`${PROJECT_URL}/issues`)
-      },
-      {
-        label: translateMain('menu.contactSupport', 'Contact Support'),
-        click: () => void shell.openExternal(`mailto:${SUPPORT_EMAIL}`)
-      },
-      ...(isMac
-        ? []
-        : ([
-            { type: 'separator' },
-            {
-              label: translateMain('menu.about', 'About Conidia'),
-              click: (_item, window) => {
-                const parent = window instanceof BrowserWindow ? window : undefined
-                const options = {
-                  type: 'info' as const,
-                  title: 'Conidia',
-                  message: `Conidia ${app.getVersion()}`,
-                  detail: `by iaTech
-${SUPPORT_EMAIL}
-${PROJECT_URL}`
-                }
-                void (parent
-                  ? dialog.showMessageBox(parent, options)
-                  : dialog.showMessageBox(options))
-              }
-            }
-          ] satisfies Electron.MenuItemConstructorOptions[]))
-    ]
-  }
+  const helpMenu = createAppHelpMenu({ isMac, onCheckForUpdates: options.onCheckForUpdates })
 
   const template: Electron.MenuItemConstructorOptions[] = [
     ...(isMac ? [macAppMenu] : []),

@@ -1,3 +1,4 @@
+import type { ReleaseCheckEvent } from '../../../shared/updates/release-check'
 import type { ActivityMarkPatch } from '../../../shared/agent-status/activity-marks/activity-mark-patch'
 import type { SleepingMailUiApi } from './ui-sleeping-mail-api'
 import type {
@@ -109,6 +110,7 @@ export type UiCommandEventApi = {
   onOpenMarkdownFiles: (callback: (documents: MarkdownDocument[]) => void) => () => void
   consumePendingMarkdownFileOpens: () => Promise<MarkdownDocument[]>
   onOpenSetupGuide: (callback: () => void) => () => void
+  onReleaseCheck: (callback: (event: ReleaseCheckEvent) => void) => () => void
   onToggleLeftSidebar: (callback: () => void) => () => void
   /** `preferBrowserAddressBar` is set when the shortcut also matches `browser.focusAddressBar`. */
   onToggleRightSidebar: (

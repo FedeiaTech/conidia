@@ -3617,6 +3617,15 @@
       }
     },
     "onboarding": {
+      "agentSurface": {
+        "chat": {
+          "shortDescription": "Rendered messages and diffs",
+          "shortLabel": "Chat"
+        },
+        "terminal": {
+          "shortDescription": "Each agent’s own CLI"
+        }
+      },
       "integrations": {
         "capabilities": {
           "browseIssues": "Browse GitHub issues and pull requests in the Tasks view without leaving Conidia",

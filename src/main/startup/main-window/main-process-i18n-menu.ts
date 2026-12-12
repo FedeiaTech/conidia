@@ -17,6 +17,7 @@ import {
   sendOpenWorktreePalette
 } from './main-window-actions'
 import { logStartupMilestone } from '../diagnostics/startup-diagnostics'
+import { checkForUpdatesNow } from '../../updates/release-check-startup'
 import { browserManager } from '../../browser/guest-lifecycle/manager/browser-manager'
 
 export async function initializeMainProcessI18nAndMenu(): Promise<void> {
@@ -44,6 +45,7 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
       recordCrashBreadcrumb('setup_guide_opened')
       sendOpenSetupGuide(targetWindow instanceof BrowserWindow ? targetWindow : null)
     },
+    onCheckForUpdates: () => checkForUpdatesNow(),
     // Zoom the focused popout rather than changing the main window behind it.
     onZoomIn: () => {
       if (!zoomDashboardPopoutIfFocused('in') && !zoomWorkspaceSpaceWindowIfFocused('in')) {
