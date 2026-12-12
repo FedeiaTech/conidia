@@ -6,7 +6,6 @@ import {
 import { getContextualTourProgressionForFeatureInteraction } from './ui-slice-contextual-tour-progression'
 import { getContextualTourStepIndex } from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
 import type { FeatureInteractionState } from '../../../../../shared/feature-education/interactions/feature-interactions'
-import { getFeatureTipSeenId } from '../../../../../shared/feature-education/feature-tips'
 
 export function createUiFeatureActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
@@ -19,11 +18,9 @@ export function createUiFeatureActions(set: UISliceSet, get: UISliceGet): Partia
         const current = new Set(s.featureTipsSeenIds)
         let changed = false
         for (const id of ids) {
-          for (const seenId of [id, getFeatureTipSeenId(id, s.settings?.telemetry)]) {
-            if (!current.has(seenId)) {
-              current.add(seenId)
-              changed = true
-            }
+          if (!current.has(id)) {
+            current.add(id)
+            changed = true
           }
         }
         if (!changed) {
