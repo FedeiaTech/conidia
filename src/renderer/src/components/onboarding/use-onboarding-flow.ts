@@ -10,10 +10,7 @@ import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent
 import { STEPS, stepIndexAfterCompletedStep } from './use-onboarding-flow-types'
 import { useOnboardingAgentSurface } from './use-onboarding-agent-surface'
 import { useCloseWith, usePersistCurrentStep } from './use-onboarding-flow-persistence'
-import {
-  resolveOnboardingSettingsHydration,
-  useOnboardingSettingsGate
-} from './onboarding-settings-hydration'
+import { resolveOnboardingSettingsHydration } from './onboarding-settings-hydration'
 import { useOnboardingYoloPermissions } from './use-onboarding-yolo-permissions'
 import { isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
 import {
@@ -31,7 +28,6 @@ export function useOnboardingFlow(
   onOnboardingChange: (state: OnboardingState) => void
 ) {
   const settings = useAppStore((s) => s.settings)
-  const { isTreatment, waitingForSettings, canNavigate } = useOnboardingSettingsGate(settings)
   const updateSettingsOrThrow = useAppStore((s) => s.updateSettingsOrThrow)
   const detectedAgentIds = useAppStore((s) => s.detectedAgentIds)
   const isDetectingAgents = useAppStore((s) => s.isDetectingAgents || s.isRefreshingAgents)
@@ -158,8 +154,6 @@ export function useOnboardingFlow(
   )
 
   useOnboardingIntegrationsAutoAdvance({
-    canNavigate,
-    waitingForSettings,
     currentStep,
     getNextStepIndex,
     onOnboardingChange,
@@ -214,7 +208,6 @@ export function useOnboardingFlow(
   })
 
   const { next, setUpLater, dismissOnboarding, back, jumpToStep } = useOnboardingFlowActions({
-    canNavigate,
     busyLabel,
     setBusyLabel,
     setError,
@@ -238,9 +231,6 @@ export function useOnboardingFlow(
 
   return {
     settings,
-    isTreatment,
-    waitingForSettings,
-    canNavigate,
     updateSettings: useAppStore((s) => s.updateSettings),
     stepIndex,
     progressSteps,

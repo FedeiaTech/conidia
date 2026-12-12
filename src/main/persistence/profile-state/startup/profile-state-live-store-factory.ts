@@ -1,4 +1,3 @@
-import type { OnboardingAgentSurfaceCohort } from '../../../../shared/settings/install-cohort-settings'
 import { Store } from '../../loading-store/store'
 import { CONIDIA_LAYOUT_OWNER_IS_MAIN } from '../../../../shared/workspace-layout/layout-owner-switch'
 import { ensureProfileStatePreMigrationBackup } from '../backup/profile-state-pre-migration-backup'
@@ -18,9 +17,7 @@ const STARTUP_BACKUP_TIMEOUT_MS = 30_000
 
 /** Publish state only after a worker owns its exact bootstrap revision. */
 export async function createLiveProfileStateStore(
-  options: ProfileStateStoreFactoryOptions & {
-    assignOnboardingAgentSurfaceCohort?: () => OnboardingAgentSurfaceCohort
-  },
+  options: ProfileStateStoreFactoryOptions,
   workerOptions: ProfileStateWorkerAuthorityOptions = {}
 ): Promise<ProfileStateStoreFactoryResult> {
   const { initialState: initial, ...prepared } = prepareProfileStateStore(options)
@@ -55,10 +52,6 @@ export async function createLiveProfileStateStore(
         dataFile: options.dataFile,
         storageAuthority: options.storageAuthority,
         initializeHomeWorkspace: options.initializeHomeWorkspace,
-        assignOnboardingAgentSurfaceCohort:
-          prepared.classification === 'neither'
-            ? options.assignOnboardingAgentSurfaceCohort
-            : undefined,
         profileStateAuthority: authority,
         skipLayoutOwnerLoadRepairs,
         initialAuthorityState: {

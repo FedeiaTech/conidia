@@ -1,8 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import {
   isTelemetryInstallId,
-  parseOnboardingAgentSurfaceCohort,
-  type OnboardingAgentSurfaceCohort
+  type TelemetrySettings
 } from '../../../../shared/settings/install-cohort-settings'
 import type { PersistedState } from '../../../../shared/conidia-profiles/persisted-state-types'
 import {
@@ -232,20 +231,17 @@ export class LoadedCohortMigrationOperations {
     }
   }
 
-  migrateTelemetry(
-    state: PersistedState,
-    fileExistedOnLoad: boolean,
-    assignOnboardingAgentSurfaceCohort?: () => OnboardingAgentSurfaceCohort
-  ): PersistedState {
-    const existing = state.settings?.telemetry
+  migrateTelemetry(state: PersistedState, fileExistedOnLoad: boolean): PersistedState {
+    // Drop the retired onboarding experiment assignment saved by earlier builds.
+    const { onboardingAgentSurfaceCohort: retiredCohort, ...existing } = (state.settings
+      ?.telemetry ?? {}) as Partial<TelemetrySettings> & { onboardingAgentSurfaceCohort?: unknown }
     const installId = existing?.installId
     const validId = isTelemetryInstallId(installId)
-    const inherited = parseOnboardingAgentSurfaceCohort(existing?.onboardingAgentSurfaceCohort)
     // Partial telemetry blocks still require migration unless all invariants hold.
     if (
       typeof existing?.existedBeforeTelemetryRelease === 'boolean' &&
       validId &&
-      existing.onboardingAgentSurfaceCohort === inherited &&
+      retiredCohort === undefined &&
       (existing.optedIn === true || existing.optedIn === false || existing.optedIn === null)
     ) {
       return state
@@ -269,12 +265,7 @@ export class LoadedCohortMigrationOperations {
               : resolvedExistedBefore
                 ? null
                 : true,
-          installId: validId ? installId : randomUUID(),
-          onboardingAgentSurfaceCohort: validId
-            ? inherited
-            : fileExistedOnLoad
-              ? undefined
-              : assignOnboardingAgentSurfaceCohort?.()
+          installId: validId ? installId : randomUUID()
         }
       }
     }

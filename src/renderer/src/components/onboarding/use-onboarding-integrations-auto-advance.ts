@@ -6,8 +6,6 @@ import { persistStep } from './use-onboarding-flow-persistence'
 import { STEPS } from './use-onboarding-flow-types'
 
 type OnboardingIntegrationsAutoAdvance = {
-  canNavigate: () => boolean
-  waitingForSettings: boolean
   currentStep: (typeof STEPS)[number]
   getNextStepIndex: (index: number) => number
   onOnboardingChange: (state: OnboardingState) => void
@@ -18,8 +16,6 @@ type OnboardingIntegrationsAutoAdvance = {
 }
 
 export function useOnboardingIntegrationsAutoAdvance({
-  canNavigate,
-  waitingForSettings,
   currentStep,
   getNextStepIndex,
   onOnboardingChange,
@@ -29,13 +25,7 @@ export function useOnboardingIntegrationsAutoAdvance({
   setStepIndex
 }: OnboardingIntegrationsAutoAdvance): void {
   useEffect(() => {
-    if (
-      waitingForSettings ||
-      !canNavigate() ||
-      currentStep.id !== 'integrations' ||
-      !preflightStatusChecked ||
-      !skipIntegrations
-    ) {
+    if (currentStep.id !== 'integrations' || !preflightStatusChecked || !skipIntegrations) {
       return
     }
     const nextIndex = getNextStepIndex(stepIndex)
@@ -57,7 +47,6 @@ export function useOnboardingIntegrationsAutoAdvance({
       )
     })
   }, [
-    canNavigate,
     currentStep.id,
     currentStep.stepNumber,
     getNextStepIndex,
@@ -65,7 +54,6 @@ export function useOnboardingIntegrationsAutoAdvance({
     preflightStatusChecked,
     skipIntegrations,
     setStepIndex,
-    stepIndex,
-    waitingForSettings
+    stepIndex
   ])
 }

@@ -6,14 +6,6 @@ export function isTelemetryInstallId(value: unknown): value is string {
   )
 }
 
-export type OnboardingAgentSurfaceCohort = 'control' | 'treatment'
-
-export function parseOnboardingAgentSurfaceCohort(
-  value: unknown
-): OnboardingAgentSurfaceCohort | undefined {
-  return value === 'control' || value === 'treatment' ? value : undefined
-}
-
 export type ChatUiLaunchTipTargeting =
   | { mode: 'all' }
   | { mode: 'eligible-harnesses'; eligible: boolean }
@@ -33,10 +25,6 @@ export type TelemetrySettings = {
   installId: string
   /** Cohort marker: true for pre-existing profiles (gates the opt-in banner), false for fresh installs. */
   existedBeforeTelemetryRelease: boolean
-  /** Frozen 50/50 assignment for fresh installs; absent for profiles predating the experiment. */
-  onboardingLanguageCohort?: 'control' | 'treatment'
-  /** Frozen on the first interactive desktop launch of a fresh install. */
-  onboardingAgentSurfaceCohort?: OnboardingAgentSurfaceCohort
   /** Historical 70% control / 30% assignment; never changed by delivery expansions. */
   chatUiLaunchTipCohort?: ChatUiLaunchTipCohort
   /** Frozen corner-card-v3 assignment: 3/7 treatment for old controls, 60% for new enrollees. */

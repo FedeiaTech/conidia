@@ -20,7 +20,6 @@ import {
 type CloseWith = (outcome: 'completed' | 'dismissed') => Promise<boolean>
 
 type OnboardingFlowActionsArgs = {
-  canNavigate: () => boolean
   busyLabel: string | null
   setBusyLabel: Dispatch<SetStateAction<string | null>>
   setError: Dispatch<SetStateAction<string | null>>
@@ -43,7 +42,6 @@ type OnboardingFlowActionsArgs = {
 }
 
 export function useOnboardingFlowActions({
-  canNavigate,
   busyLabel,
   setBusyLabel,
   setError,
@@ -84,7 +82,7 @@ export function useOnboardingFlowActions({
   )
 
   const next = useCallback(async () => {
-    if (!canNavigate() || nextInFlightRef.current || busyLabel) {
+    if (nextInFlightRef.current || busyLabel) {
       return
     }
     nextInFlightRef.current = true
@@ -94,7 +92,7 @@ export function useOnboardingFlowActions({
       : undefined
     try {
       const result = await persistCurrentStep()
-      if (result.ok && canNavigate()) {
+      if (result.ok) {
         if (currentStep.id === 'notifications') {
           setBusyLabel(
             worktreeId
@@ -129,9 +127,7 @@ export function useOnboardingFlowActions({
             )
           }
         }
-        if (canNavigate()) {
-          setStepIndex(nextIndex)
-        }
+        setStepIndex(nextIndex)
       }
     } finally {
       setBusyLabel(null)
@@ -139,7 +135,6 @@ export function useOnboardingFlowActions({
     }
   }, [
     busyLabel,
-    canNavigate,
     complete,
     currentStep.id,
     currentStep.stepNumber,
@@ -154,12 +149,7 @@ export function useOnboardingFlowActions({
   ])
 
   const setUpLater = useCallback(async () => {
-    if (
-      !canNavigate() ||
-      nextInFlightRef.current ||
-      busyLabel ||
-      currentStep.id === 'notifications'
-    ) {
+    if (nextInFlightRef.current || busyLabel || currentStep.id === 'notifications') {
       return
     }
     nextInFlightRef.current = true
@@ -183,7 +173,7 @@ export function useOnboardingFlowActions({
         updateSettings,
         setError
       })
-      if (preferencesSaved && canNavigate()) {
+      if (preferencesSaved) {
         await complete(workspaceExecutionHostId, 'workspace', agent)
       }
     } finally {
@@ -192,7 +182,6 @@ export function useOnboardingFlowActions({
     }
   }, [
     busyLabel,
-    canNavigate,
     complete,
     currentStep.id,
     agentSurface,
@@ -207,26 +196,22 @@ export function useOnboardingFlowActions({
   ])
 
   const dismissOnboarding = useCallback(async (): Promise<boolean> => {
-    if (!canNavigate() || busyLabel) {
+    if (busyLabel) {
       return false
     }
     setError(null)
     return closeWith('dismissed')
-  }, [busyLabel, canNavigate, closeWith, setError])
+  }, [busyLabel, closeWith, setError])
 
   const back = useCallback(() => {
-    if (canNavigate()) {
-      setStepIndex((index) => resolveStepIndex(index - 1, skipOptions, 'backward'))
-    }
-  }, [canNavigate, setStepIndex, skipOptions])
+    setStepIndex((index) => resolveStepIndex(index - 1, skipOptions, 'backward'))
+  }, [setStepIndex, skipOptions])
 
   const jumpToStep = useCallback(
     (idx: number) => {
-      if (canNavigate()) {
-        setStepIndex(resolveStepIndex(idx, skipOptions, idx < stepIndex ? 'backward' : 'forward'))
-      }
+      setStepIndex(resolveStepIndex(idx, skipOptions, idx < stepIndex ? 'backward' : 'forward'))
     },
-    [canNavigate, setStepIndex, skipOptions, stepIndex]
+    [setStepIndex, skipOptions, stepIndex]
   )
 
   return { next, setUpLater, dismissOnboarding, back, jumpToStep }
