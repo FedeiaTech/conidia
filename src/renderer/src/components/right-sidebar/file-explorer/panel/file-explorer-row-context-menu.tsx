@@ -1,6 +1,7 @@
 import { preventSecondaryMenuSelection } from '@/components/ui/prevent-secondary-menu-selection'
 import React, { useCallback } from 'react'
 import {
+  BookmarkPlus,
   Copy,
   Download,
   ExternalLink,
@@ -48,6 +49,7 @@ import {
 } from './file-explorer-row-action-visibility'
 import { copyFileToOsClipboard, downloadRemoteFile } from './file-explorer-row-file-transfer'
 import { fileExplorerNodeTabRelativePath } from '../tree/file-explorer-directory-listing'
+import { canSaveFileToArtifacts, saveFileToArtifacts } from '@/lib/artifacts/save-file-to-artifacts'
 
 const isMac = navigator.userAgent.includes('Mac')
 
@@ -229,6 +231,15 @@ export function FileExplorerRowContextMenu({
         >
           <Eye />
           {t('auto.components.right.sidebar.FileExplorerRow.d87a4c42e1', 'Open Markdown Preview')}
+        </ContextMenuItem>
+      )}
+      {canSaveFileToArtifacts({
+        isDirectory: node.isDirectory,
+        isRemote: Boolean(connectionId || runtimeDownloadContext)
+      }) && (
+        <ContextMenuItem onSelect={() => void saveFileToArtifacts(node.path, activeWorktreeId)}>
+          <BookmarkPlus />
+          {t('auto.components.right.sidebar.FileExplorerRow.saveToArtifacts', 'Save to Artifacts')}
         </ContextMenuItem>
       )}
       {showRemoteDownloadAction && (

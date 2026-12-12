@@ -3371,6 +3371,13 @@
             "ambiguousOwner": "Couldn't tell which computer runs this colony. Reopen it and try again."
           }
         }
+      },
+      "artifacts": {
+        "saveFileToArtifacts": {
+          "saved": "Saved to Artifacts: {{value0}}",
+          "view": "View",
+          "failed": "Could not save to Artifacts"
+        }
       }
     },
     "hooks": {
@@ -5627,7 +5634,8 @@
             "1ba8492c5b": "Close",
             "68cc610e7f": "Rename",
             "fdd29eb669": "Pin Tab",
-            "8e9d603a09": "Unpin Tab"
+            "8e9d603a09": "Unpin Tab",
+            "saveToArtifacts": "Save to Artifacts"
           },
           "QuickLaunchButton": {
             "348a04c1ad": "Agent settings…",
@@ -14503,7 +14511,8 @@
             "clipboardStagingUnavailable": "Could not copy the file because Conidia's temporary storage is unavailable",
             "revealInFinder": "Reveal in Finder",
             "openContainingFolder": "Open Containing Folder",
-            "revealInFileExplorer": "Reveal in File Explorer"
+            "revealInFileExplorer": "Reveal in File Explorer",
+            "saveToArtifacts": "Save to Artifacts"
           },
           "FileExplorerToolbar": {
             "d238264654": "Show Git Ignored Files",
@@ -19142,12 +19151,40 @@
         "streamCapabilityUnsupported": "The selected runtime does not support remote browser streaming."
       },
       "artifacts": {
-        "ArtifactsComingSoon": {
-          "badge": "Coming soon",
-          "body": "Artifacts will let you keep and share what your colonies produce. We are still lighting this lamp."
-        },
         "ArtifactsPage": {
-          "title": "Artifacts"
+          "title": "Artifacts",
+          "kindMarkdown": "Markdown",
+          "kindHtml": "HTML",
+          "kindImage": "Image",
+          "kindPdf": "PDF",
+          "kindText": "Text",
+          "kindOther": "Other",
+          "exportSelected": "Export {{value0}} as zip",
+          "empty": "Nothing saved yet. Right-click a file in a colony and choose Save to Artifacts. Saved copies stay here even after the colony is deleted.",
+          "search": "Search by name, colony, agent or tag",
+          "allColonies": "All colonies",
+          "allKinds": "All types",
+          "noMatches": "No artifacts match these filters."
+        },
+        "ArtifactPreview": {
+          "external": "No preview for this file type. Use Open to view it in its default app.",
+          "truncated": "Showing the first 512 KB. Open the file to see all of it."
+        },
+        "ArtifactDetail": {
+          "noColony": "No colony",
+          "nameLabel": "Name",
+          "tagsPlaceholder": "Tags, separated by commas",
+          "tagsLabel": "Tags",
+          "open": "Open",
+          "reveal": "Show in folder",
+          "export": "Export",
+          "confirmDelete": "Delete for good",
+          "cancel": "Cancel",
+          "delete": "Delete"
+        },
+        "exportArtifacts": {
+          "failed": "Could not export",
+          "saved": "Exported to {{value0}}"
         }
       },
       "BrowserCookieImportMachineNotice": {

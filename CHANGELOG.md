@@ -7,6 +7,30 @@ the last one (0.2.**1**). See [RELEASING.md](RELEASING.md) for how a version is 
 
 Installing a newer version keeps your settings, projects, colonies and history.
 
+## [0.2.0] - Not released yet
+
+### Added
+
+- **Artifacts library.** Keep the files your colonies produce. Right-click a file in the file
+  explorer, or the tab of an open file, and choose **Save to Artifacts**. Conidia stores a copy on
+  your computer (in `%APPDATA%\conidia\artifacts`), so it stays even after you delete the colony or
+  its worktree, and it survives updates. Nothing is uploaded anywhere.
+- **Artifacts page.** Lists everything you saved, newest first, with the colony and agent it came
+  from. You can:
+  - search by name, colony, agent or tag, and filter by colony or file type;
+  - preview Markdown, text and images on the page;
+  - open HTML, PDF and other documents in their default app, or show the file in its folder;
+  - rename an artifact and add tags;
+  - export one file, or tick several and export them together as a `.zip`;
+  - delete an artifact (you are asked to confirm).
+- Files from remote (SSH) colonies cannot be saved yet; the option only appears for local files.
+- For safety, Conidia never launches scripts or programs from the library: files it cannot preview
+  can only be shown in their folder.
+
+### Changed
+
+- The Artifacts page no longer says "Coming soon".
+
 ## [0.1.0] - Not released yet
 
 The first version of Conidia.

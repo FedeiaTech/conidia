@@ -26,6 +26,7 @@ import { workspacePortsApi } from './api/workspaces/workspace-ports-bridge'
 import { linkPreviewApi } from './api/link-preview/link-preview-bridge'
 import { ptyApi } from './api/terminal/pty-bridge'
 import { crashReportsApi } from './api/diagnostics/crash-reports-bridge'
+import { artifactsApi } from './api/artifacts/artifacts-bridge'
 import { exportApi } from './api/document-preview/export-bridge'
 import { ghApi } from './api/github/gh-bridge'
 import { hostedReviewApi } from './api/hosted-review/hosted-review-bridge'
@@ -121,6 +122,7 @@ const api = {
   linkPreview: linkPreviewApi,
   pty: ptyApi,
   crashReports: crashReportsApi,
+  artifacts: artifactsApi,
   export: exportApi,
   gh: ghApi,
   hostedReview: hostedReviewApi,

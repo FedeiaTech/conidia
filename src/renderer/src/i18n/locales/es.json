@@ -2631,6 +2631,13 @@
           "wslCodexHomeUnavailable": "El directorio home de Codex en WSL no está disponible para {{distro}}",
           "wslKimiHomeUnavailable": "El directorio home de Kimi en WSL no está disponible para {{distro}}"
         }
+      },
+      "artifacts": {
+        "saveFileToArtifacts": {
+          "saved": "Guardado en Artefactos: {{value0}}",
+          "view": "Ver",
+          "failed": "No se pudo guardar en Artefactos"
+        }
       }
     },
     "hooks": {
@@ -4908,7 +4915,8 @@
             "1ba8492c5b": "Cerrar",
             "68cc610e7f": "Renombrar",
             "fdd29eb669": "Fijar pestaña",
-            "8e9d603a09": "Desanclar pestaña"
+            "8e9d603a09": "Desanclar pestaña",
+            "saveToArtifacts": "Guardar en Artefactos"
           },
           "QuickLaunchButton": {
             "348a04c1ad": "Ajustes de Agents…",
@@ -13910,7 +13918,8 @@
             "revealInFinder": "Revelar en Finder",
             "openContainingFolder": "Abrir carpeta contenedora",
             "revealInFileExplorer": "Revelar en el Explorador de archivos",
-            "clipboardStagingUnavailable": "No se pudo copiar el archivo porque el almacenamiento temporal de Conidia no está disponible"
+            "clipboardStagingUnavailable": "No se pudo copiar el archivo porque el almacenamiento temporal de Conidia no está disponible",
+            "saveToArtifacts": "Guardar en Artefactos"
           },
           "FileExplorerToolbar": {
             "d238264654": "Mostrar archivos ignorados por Git",
@@ -18612,12 +18621,40 @@
         "passingSummary": "{{value0}} de {{value1}} verificaciones superadas"
       },
       "artifacts": {
-        "ArtifactsComingSoon": {
-          "badge": "Próximamente",
-          "body": "Los artefactos te permitirán guardar y compartir lo que producen tus colonias. Todavía estamos encendiendo esta lámpara."
-        },
         "ArtifactsPage": {
-          "title": "Artefactos"
+          "title": "Artefactos",
+          "kindMarkdown": "Markdown",
+          "kindHtml": "HTML",
+          "kindImage": "Imagen",
+          "kindPdf": "PDF",
+          "kindText": "Texto",
+          "kindOther": "Otro",
+          "exportSelected": "Exportar {{value0}} en zip",
+          "empty": "Todavía no guardaste nada. Hacé clic derecho en un archivo de una colonia y elegí Guardar en Artefactos. Las copias quedan acá aunque borres la colonia.",
+          "search": "Buscar por nombre, colonia, agente o etiqueta",
+          "allColonies": "Todas las colonias",
+          "allKinds": "Todos los tipos",
+          "noMatches": "Ningún artefacto coincide con estos filtros."
+        },
+        "ArtifactPreview": {
+          "external": "No hay vista previa para este tipo de archivo. Usá Abrir para verlo con su programa predeterminado.",
+          "truncated": "Se muestran los primeros 512 KB. Abrí el archivo para verlo completo."
+        },
+        "ArtifactDetail": {
+          "noColony": "Sin colonia",
+          "nameLabel": "Nombre",
+          "tagsPlaceholder": "Etiquetas, separadas por comas",
+          "tagsLabel": "Etiquetas",
+          "open": "Abrir",
+          "reveal": "Mostrar en la carpeta",
+          "export": "Exportar",
+          "confirmDelete": "Eliminar definitivamente",
+          "cancel": "Cancelar",
+          "delete": "Eliminar"
+        },
+        "exportArtifacts": {
+          "failed": "No se pudo exportar",
+          "saved": "Exportado en {{value0}}"
         }
       },
       "ComposerParentWorktreePicker": {

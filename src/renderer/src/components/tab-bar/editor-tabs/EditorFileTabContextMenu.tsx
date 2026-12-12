@@ -1,4 +1,15 @@
-import { Copy, CopyX, ExternalLink, Eye, ListX, Pencil, Pin, PinOff, X } from 'lucide-react'
+import {
+  BookmarkPlus,
+  Copy,
+  CopyX,
+  ExternalLink,
+  Eye,
+  ListX,
+  Pencil,
+  Pin,
+  PinOff,
+  X
+} from 'lucide-react'
 import {
   ContextMenuItem,
   ContextMenuSeparator,
@@ -21,6 +32,7 @@ import { TabWorkspaceLayoutMenuSection } from '../pane-actions/TabWorkspaceLayou
 import { CopyTabIdMenuItem } from '../pane-actions/CopyTabIdMenuItem'
 import { isVirtualEditorFile } from '@/store/slices/editor/tabs/editor-tab-content-type'
 import { CloseSplitPaneMenuItem } from '../pane-actions/CloseSplitPaneMenuItem'
+import { canSaveFileToArtifacts, saveFileToArtifacts } from '@/lib/artifacts/save-file-to-artifacts'
 
 type EditorFileTabContextMenuProps = {
   file: OpenFile & { tabId?: string }
@@ -211,6 +223,17 @@ export function EditorFileTabContextMenu({
             {getRevealInFileManagerLabel(t)}
             {revealBlocked ? <LocalOnlyMenuHint /> : null}
           </ContextMenuItem>
+          {canSaveFileToArtifacts({ isDirectory: false, isRemote: revealBlocked }) && (
+            <ContextMenuItem
+              onSelect={() => void saveFileToArtifacts(file.filePath, file.worktreeId ?? null)}
+            >
+              <BookmarkPlus className="size-3.5" />
+              {t(
+                'auto.components.tab.bar.EditorFileTabContextMenu.saveToArtifacts',
+                'Save to Artifacts'
+              )}
+            </ContextMenuItem>
+          )}
         </>
       )}
     </ContextMenuContent>
