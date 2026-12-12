@@ -6,7 +6,6 @@ import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 
 const CRASH_REPORTING_IPC_CHANNELS = [
   'crashReports:getLatestPending',
-  'crashReports:getLatestReport',
   'crashReports:dismiss',
   'crashReports:copyLatestDiagnostics',
   'crashReports:recordRendererError',

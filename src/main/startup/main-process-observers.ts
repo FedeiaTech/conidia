@@ -117,23 +117,12 @@ export function initializeMainProcessObservers(store: Store): void {
   const { unrecoveredStall } = previousHang
   if (unrecoveredStall && state.crashReports) {
     const store = state.crashReports
-    void import('../hang-watchdog/previous-unrecovered-stall-import')
-      .then(({ trackUnrecoveredStallImport }) => {
-        trackUnrecoveredStallImport(
-          import('../hang-watchdog/unrecovered-stall-report')
-            .then(async ({ importUnrecoveredStallReport }) =>
-              (await importUnrecoveredStallReport(store, unrecoveredStall))
-                ? unrecoveredStall.detectedAt
-                : null
-            )
-            .catch((error) => {
-              console.warn('[hang-watchdog] Failed to record unrecovered stall:', error)
-              return null
-            })
-        )
-      })
+    void import('../hang-watchdog/unrecovered-stall-report')
+      .then(({ importUnrecoveredStallReport }) =>
+        importUnrecoveredStallReport(store, unrecoveredStall)
+      )
       .catch((error) => {
-        console.warn('[hang-watchdog] Failed to load unrecovered stall tracker:', error)
+        console.warn('[hang-watchdog] Failed to record unrecovered stall:', error)
       })
   }
 }

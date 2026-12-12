@@ -109,7 +109,6 @@ export type UiCommandEventApi = {
   onOpenMarkdownFiles: (callback: (documents: MarkdownDocument[]) => void) => () => void
   consumePendingMarkdownFileOpens: () => Promise<MarkdownDocument[]>
   onOpenSetupGuide: (callback: () => void) => () => void
-  onOpenCrashReport: (callback: () => void) => () => void
   onToggleLeftSidebar: (callback: () => void) => () => void
   /** `preferBrowserAddressBar` is set when the shortcut also matches `browser.focusAddressBar`. */
   onToggleRightSidebar: (

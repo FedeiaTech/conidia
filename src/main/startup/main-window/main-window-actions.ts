@@ -286,10 +286,6 @@ export function sendOpenSetupGuide(targetWindow?: BrowserWindow | null): void {
   resolveMenuTargetRenderer(targetWindow)?.send('ui:openSetupGuide')
 }
 
-export function sendOpenCrashReport(targetWindow?: BrowserWindow | null): void {
-  resolveMenuTargetRenderer(targetWindow)?.send('ui:openCrashReport')
-}
-
 export type AppMenuCommand = 'new-colony' | 'add-project'
 
 export function sendAppMenuCommand(

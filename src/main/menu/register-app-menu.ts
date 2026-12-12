@@ -35,7 +35,6 @@ type RegisterAppMenuOptions = AppMenuQuitHandlers & {
     window?: Electron.BaseWindow | null
   ) => void
   onOpenSetupGuide: (window?: Electron.BaseWindow | null) => void
-  onOpenCrashReport: (window?: Electron.BaseWindow | null) => void
   onBeforeReload?: (options: { ignoreCache: boolean; webContentsId: number }) => void
   onZoomIn: () => void
   onZoomOut: () => void

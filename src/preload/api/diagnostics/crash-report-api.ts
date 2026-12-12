@@ -11,7 +11,6 @@ import type { RendererProcessMemory } from '../../../shared/crash-reporting/rend
 
 export type CrashReportsApi = {
   getLatestPending: () => Promise<CrashReportRecord | null>
-  getLatestReport: () => Promise<CrashReportRecord | null>
   dismiss: (args: { reportId: string }) => Promise<CrashReportRecord | null>
   recordRendererError: (
     args: ReactErrorBoundaryReportArgs

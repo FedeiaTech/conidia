@@ -12,7 +12,6 @@ import { mainProcessState as state } from '../main-process-state'
 import {
   getAppMenuQuitHandlers,
   openSettingsFromSystemMenu,
-  sendOpenCrashReport,
   sendOpenSetupGuide,
   sendAppMenuCommand,
   sendOpenWorktreePalette
@@ -44,10 +43,6 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
     onOpenSetupGuide: (targetWindow) => {
       recordCrashBreadcrumb('setup_guide_opened')
       sendOpenSetupGuide(targetWindow instanceof BrowserWindow ? targetWindow : null)
-    },
-    onOpenCrashReport: (targetWindow) => {
-      recordCrashBreadcrumb('crash_report_opened')
-      sendOpenCrashReport(targetWindow instanceof BrowserWindow ? targetWindow : null)
     },
     // Zoom the focused popout rather than changing the main window behind it.
     onZoomIn: () => {

@@ -25,55 +25,42 @@ export function CrashReportDialog(): React.JSX.Element | null {
     setOpen(true)
   }, [])
 
-  const loadCrashReport = useCallback(
-    async (promptIfPresent: boolean): Promise<void> => {
-      setLoading(true)
-      try {
-        const nextReport = promptIfPresent
-          ? await window.api.crashReports.getLatestPending()
-          : await window.api.crashReports.getLatestReport()
-        let displayedReport = nextReport
-        if (nextReport?.status === 'pending' && promptIfPresent) {
-          try {
-            // Dismiss startup prompts once; retain report data for immediate send and later reopening through Help.
-            await window.api.crashReports.dismiss({ reportId: nextReport.id })
-            displayedReport = { ...nextReport, status: 'dismissed' as const }
-          } catch (error) {
-            console.error('Failed to dismiss crash report after startup prompt:', error)
-          }
-        }
-        if (!mountedRef.current) {
-          return
-        }
-        setReport(displayedReport)
-        if (nextReport && promptIfPresent) {
-          setOpen(true)
-        }
-      } catch (error) {
-        console.error('Failed to load crash report:', error)
-      } finally {
-        if (mountedRef.current) {
-          setLoading(false)
+  const loadCrashReport = useCallback(async (): Promise<void> => {
+    setLoading(true)
+    try {
+      const nextReport = await window.api.crashReports.getLatestPending()
+      let displayedReport = nextReport
+      if (nextReport?.status === 'pending') {
+        try {
+          // Dismiss startup prompts once so the same report does not reappear on the next launch.
+          await window.api.crashReports.dismiss({ reportId: nextReport.id })
+          displayedReport = { ...nextReport, status: 'dismissed' as const }
+        } catch (error) {
+          console.error('Failed to dismiss crash report after startup prompt:', error)
         }
       }
-    },
-    [mountedRef]
-  )
+      if (!mountedRef.current) {
+        return
+      }
+      setReport(displayedReport)
+      if (nextReport) {
+        setOpen(true)
+      }
+    } catch (error) {
+      console.error('Failed to load crash report:', error)
+    } finally {
+      if (mountedRef.current) {
+        setLoading(false)
+      }
+    }
+  }, [mountedRef])
 
   useEffect(() => {
     if (promptedThisLaunch.current) {
       return
     }
     promptedThisLaunch.current = true
-    void loadCrashReport(true)
-  }, [loadCrashReport])
-
-  useEffect(() => {
-    return window.api.ui.onOpenCrashReport(() => {
-      setReport(null)
-      setOpen(true)
-      void loadCrashReport(false)
-    })
+    void loadCrashReport()
   }, [loadCrashReport])
 
   useEffect(() => {
