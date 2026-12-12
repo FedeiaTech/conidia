@@ -29,7 +29,15 @@ git log --oneline v0.1.0..HEAD
    - **Fixed**: each problem fixed, described as the symptom people saw.
    - **Changed** and **Removed**: anything that now works differently.
 2. Set the same version in `package.json`.
-3. Build the installer and check it on a clean profile and on an existing one.
+3. Build the installer and check it on a clean profile and on an existing one:
+
+   ```bash
+   pnpm run build:desktop
+   pnpm exec electron-builder --config config/electron-builder.config.cjs --win --publish never
+   ```
+
+   It writes `dist/conidia-windows-setup.exe`.
+
 4. Commit with `chore: release vX.Y.Z` and tag it `vX.Y.Z`.
 
 ## Publish on GitHub

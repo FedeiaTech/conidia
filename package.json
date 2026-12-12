@@ -2,7 +2,7 @@
   "name": "conidia",
   "version": "0.1.0",
   "description": "Next-gen IDE for parallel agentic development",
-  "author": "Conidia",
+  "author": "iaTech",
   "bin": {
     "conidia": "./out/cli/index.js",
     "conidia-dev": "./config/scripts/development/launch/conidia-dev.mjs"

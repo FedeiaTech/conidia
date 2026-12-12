@@ -7,7 +7,17 @@ the last one (0.2.**1**). See [RELEASING.md](RELEASING.md) for how a version is 
 
 Installing a newer version keeps your settings, projects, colonies and history.
 
-## [0.2.0] - Not released yet
+## [0.1.0] - 2026-12-12
+
+The first version of Conidia.
+
+### Installing
+
+- Download `conidia-windows-setup.exe` from the release and run it. Conidia installs for your
+  user only and adds a desktop shortcut.
+- The installer is not code-signed yet, so Windows may show "Windows protected your PC". Choose
+  **More info**, then **Run anyway**.
+- To update later, run the installer of the newer version. Your settings are kept.
 
 ### Added
 
@@ -26,17 +36,6 @@ Installing a newer version keeps your settings, projects, colonies and history.
 - Files from remote (SSH) colonies cannot be saved yet; the option only appears for local files.
 - For safety, Conidia never launches scripts or programs from the library: files it cannot preview
   can only be shown in their folder.
-
-### Changed
-
-- The Artifacts page no longer says "Coming soon".
-
-## [0.1.0] - Not released yet
-
-The first version of Conidia.
-
-### Added
-
 - **New version notice.** Conidia checks the public list of releases 30 seconds after it starts
   and then every 12 hours. When a newer version exists, a notice names it and links to the releases
   page, where each version lists what it adds and fixes. You see the notice once per version.
