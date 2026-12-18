@@ -5,7 +5,7 @@ const toastMock = vi.hoisted(() => ({
   info: vi.fn(),
   success: vi.fn(),
   error: vi.fn(),
-  loading: vi.fn(() => 't1'),
+  loading: vi.fn((_message: string) => 't1'),
   dismiss: vi.fn()
 }))
 vi.mock('sonner', () => ({ toast: toastMock }))
