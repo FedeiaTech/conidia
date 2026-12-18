@@ -22829,9 +22829,13 @@
     "updates": {
       "viewReleases": "View releases",
       "available": "Conidia {{version}} is available",
-      "availableDescription": "See what is new and download it from the releases page. Your settings and projects are kept when you install it.",
+      "availableDescription": "Install it now: Conidia closes, updates and opens again. Your settings and projects are kept.",
       "upToDate": "You are on the latest version ({{version}}).",
-      "failed": "Could not check for updates. Try again later."
+      "failed": "Could not check for updates. Try again later.",
+      "installNow": "Install and restart",
+      "downloading": "Downloading Conidia {{version}}…",
+      "installFailed": "Could not install the update.",
+      "installing": "Installing the update. Conidia will reopen by itself."
     }
   },
   "dashboardPopout": {

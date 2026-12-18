@@ -7,6 +7,18 @@ the last one (0.2.**1**). See [RELEASING.md](RELEASING.md) for how a version is 
 
 Installing a newer version keeps your settings, projects, colonies and history.
 
+## [0.3.0] - 2026-12-18
+
+### Added
+
+- **Install updates from the notice.** When a new version is out, the notice now has an **Install
+  and restart** button. Conidia downloads the installer from the GitHub release, checks that it is
+  exactly the published file, closes, installs it and opens again by itself. Your settings,
+  projects and running terminals are kept. **View releases** still opens the releases page if you
+  prefer to read the notes first.
+- If the download fails or the file does not match the published one, nothing is installed and the
+  notice says why.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

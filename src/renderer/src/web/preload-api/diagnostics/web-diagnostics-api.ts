@@ -40,6 +40,13 @@ export function createWebDiagnosticsApi(): Partial<PreloadApi> {
       reveal: unavailableArtifactAction,
       export: unavailableArtifactAction
     },
+    updates: {
+      install: () =>
+        Promise.resolve({
+          ok: false as const,
+          error: translate('auto.web.web.preload.api.fb290366b2', 'Unavailable on web.')
+        })
+    },
     diagnostics: {
       readFrameWindowState: () => Promise.reject(new Error('No desktop window on web.'))
     }

@@ -9,6 +9,35 @@ function openReleases(): void {
   void window.api.shell.openUrl(RELEASES_PAGE_URL)
 }
 
+async function installUpdate(version: string): Promise<void> {
+  const toastId = toast.loading(
+    translate('components.updates.downloading', 'Downloading Conidia {{version}}…', { version })
+  )
+  const result = await window.api.updates.install()
+  if (!result.ok) {
+    toast.error(translate('components.updates.installFailed', 'Could not install the update.'), {
+      id: toastId,
+      description: result.error,
+      action: {
+        label: translate('components.updates.viewReleases', 'View releases'),
+        onClick: openReleases
+      }
+    })
+    return
+  }
+  if (result.status === 'up-to-date') {
+    toast.dismiss(toastId)
+    return
+  }
+  toast.success(
+    translate(
+      'components.updates.installing',
+      'Installing the update. Conidia will reopen by itself.'
+    ),
+    { id: toastId }
+  )
+}
+
 function readLastAnnounced(): string | null {
   try {
     return window.localStorage.getItem(LAST_ANNOUNCED_RELEASE_KEY)
@@ -42,9 +71,13 @@ export function showReleaseCheckNotice({ result, userInitiated }: ReleaseCheckEv
       {
         description: translate(
           'components.updates.availableDescription',
-          'See what is new and download it from the releases page. Your settings and projects are kept when you install it.'
+          'Install it now: Conidia closes, updates and opens again. Your settings and projects are kept.'
         ),
-        action: viewReleases,
+        action: {
+          label: translate('components.updates.installNow', 'Install and restart'),
+          onClick: () => void installUpdate(result.version)
+        },
+        cancel: viewReleases,
         duration: 15_000
       }
     )

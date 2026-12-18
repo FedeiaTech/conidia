@@ -28,6 +28,7 @@ import type { CliApi } from './api/cli-install/cli-install-api'
 import type { ConidiaUninstallApi } from './api/conidia-uninstall/conidia-uninstall-api'
 import type { CrashReportsApi } from './api/diagnostics/crash-report-api'
 import type { ArtifactsApi } from '../shared/artifacts/artifact-ipc'
+import type { UpdatesApi } from '../shared/updates/update-install'
 import type { DashboardApi, TerminalPreviewApi } from './api/window-ui/dashboard-api'
 import type { DocPreviewApi } from './api/document-preview/doc-preview-api'
 import type { EmulatorApi } from './api/emulator/emulator-api'
@@ -108,6 +109,7 @@ export type PreloadApi = {
   pty: PtyApi
   crashReports: CrashReportsApi
   artifacts: ArtifactsApi
+  updates: UpdatesApi
   export: ExportApi
   gh: Merged<GithubPullRequestApi & GithubWorkItemApi & GithubAccountApi>
   hostedReview: HostedReviewApi

@@ -27,6 +27,7 @@ import { linkPreviewApi } from './api/link-preview/link-preview-bridge'
 import { ptyApi } from './api/terminal/pty-bridge'
 import { crashReportsApi } from './api/diagnostics/crash-reports-bridge'
 import { artifactsApi } from './api/artifacts/artifacts-bridge'
+import { updatesApi } from './api/updates/updates-bridge'
 import { exportApi } from './api/document-preview/export-bridge'
 import { ghApi } from './api/github/gh-bridge'
 import { hostedReviewApi } from './api/hosted-review/hosted-review-bridge'
@@ -123,6 +124,7 @@ const api = {
   pty: ptyApi,
   crashReports: crashReportsApi,
   artifacts: artifactsApi,
+  updates: updatesApi,
   export: exportApi,
   gh: ghApi,
   hostedReview: hostedReviewApi,

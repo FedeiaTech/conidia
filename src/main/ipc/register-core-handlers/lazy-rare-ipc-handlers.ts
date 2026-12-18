@@ -1,6 +1,7 @@
 import type { Store } from '../../persistence/loading-store/store'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 import { ARTIFACTS_IPC_CHANNELS } from '../../../shared/artifacts/artifact-ipc'
+import { UPDATES_IPC_CHANNELS } from '../../../shared/updates/update-install'
 
 export const NOTEBOOK_IPC_CHANNELS = [
   'notebook:listPythonEnvironments',
@@ -48,6 +49,10 @@ export function registerLazyRareIpcHandlers(store: Store): void {
   registerLazyIpcHandleGroup(ARTIFACTS_IPC_CHANNELS, async (ipc) => {
     const { registerArtifactsHandlers } = await import('../artifacts')
     registerArtifactsHandlers(ipc)
+  })
+  registerLazyIpcHandleGroup(UPDATES_IPC_CHANNELS, async (ipc) => {
+    const { registerUpdatesHandlers } = await import('../updates')
+    registerUpdatesHandlers(ipc)
   })
   registerLazyIpcHandleGroup(LINK_PREVIEW_IPC_CHANNELS, async (ipc) => {
     const { registerLinkPreviewHandlers } = await import('../link-preview')

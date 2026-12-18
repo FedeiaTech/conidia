@@ -22432,9 +22432,13 @@
     "updates": {
       "viewReleases": "Ver versiones",
       "available": "Conidia {{version}} está disponible",
-      "availableDescription": "Mirá las novedades y descargala desde la página de versiones. Tu configuración y tus proyectos se conservan al instalarla.",
+      "availableDescription": "Instalala ahora: Conidia se cierra, se actualiza y vuelve a abrirse. Tu configuración y tus proyectos se conservan.",
       "upToDate": "Ya tenés la última versión ({{version}}).",
-      "failed": "No se pudo buscar actualizaciones. Probá de nuevo más tarde."
+      "failed": "No se pudo buscar actualizaciones. Probá de nuevo más tarde.",
+      "installNow": "Instalar y reiniciar",
+      "downloading": "Descargando Conidia {{version}}…",
+      "installFailed": "No se pudo instalar la actualización.",
+      "installing": "Instalando la actualización. Conidia se va a volver a abrir sola."
     }
   },
   "dashboardPopout": {

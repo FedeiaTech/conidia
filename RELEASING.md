@@ -2,7 +2,7 @@
 
 Conidia announces new versions through the GitHub releases of
 [FedeiaTech/conidia](https://github.com/FedeiaTech/conidia/releases). The app only tells people a
-version exists and sends them to that page; they download and install it themselves.
+version exists; they install it from the notice with one click, or download it from that page.
 
 ## Choose the version number
 
@@ -44,7 +44,9 @@ git log --oneline v0.1.0..HEAD
 
 1. Create a release from the `vX.Y.Z` tag, titled `Conidia X.Y.Z`.
 2. Paste that version's CHANGELOG section as the release notes.
-3. Attach the Windows installer.
+3. Attach the Windows installer **and** `dist/latest.yml`. The app reads `latest.yml` to find the
+   installer and check its SHA-512 before installing it, so a release without it cannot be
+   installed from the notice.
 4. Publish it as a normal release. The app ignores drafts and pre-releases, so testing builds can be
    shared that way without announcing them.
 
