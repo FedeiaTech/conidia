@@ -18,6 +18,10 @@ import {
 } from './main-window-actions'
 import { logStartupMilestone } from '../diagnostics/startup-diagnostics'
 import { checkForUpdatesNow } from '../../updates/release-check-startup'
+import {
+  exportSettingsToFile,
+  importSettingsFromFile
+} from '../../settings-transfer/settings-transfer-menu'
 import { browserManager } from '../../browser/guest-lifecycle/manager/browser-manager'
 
 export async function initializeMainProcessI18nAndMenu(): Promise<void> {
@@ -46,6 +50,8 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
       sendOpenSetupGuide(targetWindow instanceof BrowserWindow ? targetWindow : null)
     },
     onCheckForUpdates: () => checkForUpdatesNow(),
+    onExportSettings: () => void exportSettingsToFile(),
+    onImportSettings: () => void importSettingsFromFile(),
     // Zoom the focused popout rather than changing the main window behind it.
     onZoomIn: () => {
       if (!zoomDashboardPopoutIfFocused('in') && !zoomWorkspaceSpaceWindowIfFocused('in')) {

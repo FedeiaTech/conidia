@@ -67,7 +67,7 @@ export function registerSettingsHandlers(
     const { sanitizedArgs, before, result } = await handleSettingsSet(
       store,
       agentAwakeService,
-      event,
+      event.sender.id,
       args
     )
     if ('appIcon' in sanitizedArgs && before.appIcon !== result.appIcon) {

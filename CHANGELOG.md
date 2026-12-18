@@ -7,6 +7,17 @@ the last one (0.2.**1**). See [RELEASING.md](RELEASING.md) for how a version is 
 
 Installing a newer version keeps your settings, projects, colonies and history.
 
+## [0.2.0] - 2026-12-17
+
+### Added
+
+- **Export and import your settings.** Use **File > Export Settings…** to save your preferences
+  (theme, language, terminal, agents and the rest) to a `.json` file, and **File > Import
+  Settings…** to load that file on another computer or after reinstalling. Importing only changes
+  the settings the file contains; everything else stays as it is.
+- For safety, the file never includes keys, tokens, cookies, signed-in accounts, plugin permissions
+  or folders that only exist on this computer, and importing a file can never change them.
+
 ## [0.1.0] - 2026-12-12
 
 The first version of Conidia.

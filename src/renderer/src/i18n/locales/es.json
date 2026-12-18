@@ -1526,7 +1526,9 @@
     "maximize": "Maximizar",
     "applicationMenu": "Menú de la aplicación",
     "checkForUpdates": "Buscar actualizaciones…",
-    "releaseNotes": "Notas de la versión"
+    "releaseNotes": "Notas de la versión",
+    "exportSettings": "Exportar configuración…",
+    "importSettings": "Importar configuración…"
   },
   "tray": {
     "openConidia": "Abrir Conidia",
@@ -26840,5 +26842,17 @@
   },
   "landingBrand": {
     "tagline": "Haz crecer ideas en paralelo."
+  },
+  "settingsTransfer": {
+    "exportTitle": "Exportar configuración",
+    "importTitle": "Importar configuración",
+    "exported": "Configuración exportada.",
+    "exportedDetail": "Se guardó en {{path}}. No incluye claves, cuentas ni carpetas de esta computadora.",
+    "exportFailed": "No se pudo exportar la configuración.",
+    "importFailed": "No se pudo importar la configuración.",
+    "newerVersion": "Este archivo lo exportó una versión más nueva de Conidia. Actualizá Conidia y volvé a intentar.",
+    "invalidFile": "Este archivo no es una configuración exportada por Conidia.",
+    "imported": "Configuración importada.",
+    "importedDetail": "Se mantuvieron tus claves, cuentas y carpetas de esta computadora."
   }
 }

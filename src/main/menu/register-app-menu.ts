@@ -34,6 +34,8 @@ type RegisterAppMenuOptions = AppMenuQuitHandlers & {
   ) => void
   onOpenSetupGuide: (window?: Electron.BaseWindow | null) => void
   onCheckForUpdates: () => void
+  onExportSettings: () => void
+  onImportSettings: () => void
   onBeforeReload?: (options: { ignoreCache: boolean; webContentsId: number }) => void
   onZoomIn: () => void
   onZoomOut: () => void
@@ -126,6 +128,14 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
       },
       { type: 'separator' },
       settingsItem,
+      {
+        label: translateMain('menu.exportSettings', 'Export Settings…'),
+        click: () => options.onExportSettings()
+      },
+      {
+        label: translateMain('menu.importSettings', 'Import Settings…'),
+        click: () => options.onImportSettings()
+      },
       { type: 'separator' },
       ...createAppMenuQuitItems(options)
     ]

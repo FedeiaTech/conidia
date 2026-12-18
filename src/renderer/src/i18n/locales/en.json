@@ -2270,7 +2270,9 @@
     "maximize": "Maximize",
     "applicationMenu": "Application menu",
     "checkForUpdates": "Check for Updates…",
-    "releaseNotes": "Release Notes"
+    "releaseNotes": "Release Notes",
+    "exportSettings": "Export Settings…",
+    "importSettings": "Import Settings…"
   },
   "tray": {
     "openConidia": "Open Conidia",
@@ -26366,5 +26368,17 @@
   },
   "landingBrand": {
     "tagline": "Grow ideas in parallel."
+  },
+  "settingsTransfer": {
+    "exportTitle": "Export Settings",
+    "importTitle": "Import Settings",
+    "exported": "Settings exported.",
+    "exportedDetail": "Saved to {{path}}. Keys, accounts and folders of this computer are not included.",
+    "exportFailed": "Could not export the settings.",
+    "importFailed": "Could not import the settings.",
+    "newerVersion": "This file was exported by a newer version of Conidia. Update Conidia and try again.",
+    "invalidFile": "This is not a settings file exported by Conidia.",
+    "imported": "Settings imported.",
+    "importedDetail": "Your keys, accounts and folders on this computer were kept."
   }
 }
