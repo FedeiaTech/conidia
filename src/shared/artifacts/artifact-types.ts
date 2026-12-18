@@ -26,6 +26,14 @@ export type SaveArtifactInput = {
   agent?: string | null
 }
 
+/** A file read from a remote (SSH or paired host) colony, sent as its content. */
+export type SaveArtifactContentInput = Omit<SaveArtifactInput, 'sourcePath'> & {
+  /** Path on the remote host, kept for reference only. */
+  sourcePath: string
+  content: string
+  encoding: 'utf8' | 'base64'
+}
+
 export const ARTIFACT_MAX_FILE_BYTES = 100 * 1024 * 1024
 
 const KIND_BY_EXTENSION: Record<string, ArtifactKind> = {

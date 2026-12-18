@@ -8,7 +8,11 @@ import type {
   ArtifactPreview,
   ArtifactResult
 } from '../../shared/artifacts/artifact-ipc'
-import type { ArtifactRecord, SaveArtifactInput } from '../../shared/artifacts/artifact-types'
+import type {
+  ArtifactRecord,
+  SaveArtifactContentInput,
+  SaveArtifactInput
+} from '../../shared/artifacts/artifact-types'
 
 const TEXT_PREVIEW_BYTES = 512 * 1024
 const IMAGE_PREVIEW_BYTES = 15 * 1024 * 1024
@@ -66,6 +70,9 @@ export function registerArtifactsHandlers(
   ipc.handle('artifacts:list', () => store.list())
   ipc.handle('artifacts:save', (_event, input: SaveArtifactInput) =>
     attempt(() => store.save(input))
+  )
+  ipc.handle('artifacts:saveContent', (_event, input: SaveArtifactContentInput) =>
+    attempt(() => store.saveContent(input))
   )
   ipc.handle('artifacts:rename', (_event, args: { id: string; name: string }) =>
     attempt(() => store.rename(args.id, args.name))

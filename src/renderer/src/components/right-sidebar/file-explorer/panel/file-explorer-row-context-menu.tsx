@@ -235,9 +235,14 @@ export function FileExplorerRowContextMenu({
       )}
       {canSaveFileToArtifacts({
         isDirectory: node.isDirectory,
-        isRemote: Boolean(connectionId || runtimeDownloadContext)
+        isRemote: Boolean(connectionId || runtimeDownloadContext),
+        hasRuntimeRoute: Boolean(runtimeDownloadContext)
       }) && (
-        <ContextMenuItem onSelect={() => void saveFileToArtifacts(node.path, activeWorktreeId)}>
+        <ContextMenuItem
+          onSelect={() =>
+            void saveFileToArtifacts(node.path, activeWorktreeId, runtimeDownloadContext)
+          }
+        >
           <BookmarkPlus />
           {t('auto.components.right.sidebar.FileExplorerRow.saveToArtifacts', 'Save to Artifacts')}
         </ContextMenuItem>

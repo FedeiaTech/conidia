@@ -1,4 +1,9 @@
-import type { ArtifactKind, ArtifactRecord, SaveArtifactInput } from './artifact-types'
+import type {
+  ArtifactKind,
+  ArtifactRecord,
+  SaveArtifactContentInput,
+  SaveArtifactInput
+} from './artifact-types'
 
 export type ArtifactResult<T> = { ok: true; value: T } | { ok: false; error: string }
 
@@ -13,6 +18,7 @@ export type ArtifactExportResult = { status: 'saved'; path: string } | { status:
 export type ArtifactsApi = {
   list: () => Promise<ArtifactRecord[]>
   save: (input: SaveArtifactInput) => Promise<ArtifactResult<ArtifactRecord>>
+  saveContent: (input: SaveArtifactContentInput) => Promise<ArtifactResult<ArtifactRecord>>
   rename: (args: { id: string; name: string }) => Promise<ArtifactResult<ArtifactRecord>>
   setTags: (args: { id: string; tags: string[] }) => Promise<ArtifactResult<ArtifactRecord>>
   remove: (args: { id: string }) => Promise<ArtifactResult<null>>
@@ -25,6 +31,7 @@ export type ArtifactsApi = {
 export const ARTIFACTS_IPC_CHANNELS = [
   'artifacts:list',
   'artifacts:save',
+  'artifacts:saveContent',
   'artifacts:rename',
   'artifacts:setTags',
   'artifacts:remove',

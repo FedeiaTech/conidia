@@ -62,6 +62,50 @@ describe('artifact store', () => {
     expect(index).toEqual({ version: 1, artifacts: [saved] })
   })
 
+  it('stores text and binary content read from a remote colony', async () => {
+    const note = await store.saveContent({
+      sourcePath: '/home/dev/app/notes/plan.md',
+      content: '# Plan',
+      encoding: 'utf8',
+      colonyId: 'wt-ssh',
+      colonyName: 'remote colony',
+      agent: 'claude'
+    })
+    expect(note).toMatchObject({
+      id: 'id-1',
+      name: 'plan.md',
+      fileName: 'plan.md',
+      kind: 'markdown',
+      sizeBytes: 6,
+      sourcePath: '/home/dev/app/notes/plan.md',
+      colonyName: 'remote colony'
+    })
+    expect(readFileSync(join(root, 'files', 'id-1', 'plan.md'), 'utf8')).toBe('# Plan')
+
+    const image = await store.saveContent({
+      sourcePath: '/home/dev/app/shot.png',
+      content: Buffer.from([137, 80, 78, 71]).toString('base64'),
+      encoding: 'base64'
+    })
+    expect(image).toMatchObject({ kind: 'image', sizeBytes: 4 })
+    expect([...readFileSync(join(root, 'files', 'id-2', 'shot.png'))]).toEqual([137, 80, 78, 71])
+    expect((await store.list()).map((artifact) => artifact.id).sort()).toEqual(['id-1', 'id-2'])
+  })
+
+  it('rejects remote content without a path or over the size limit', async () => {
+    await expect(
+      store.saveContent({ sourcePath: '', content: 'x', encoding: 'utf8' })
+    ).rejects.toThrow('Nothing to save')
+    await expect(
+      store.saveContent({
+        sourcePath: '/big.bin',
+        content: Buffer.alloc(100 * 1024 * 1024 + 1).toString('base64'),
+        encoding: 'base64'
+      })
+    ).rejects.toThrow('File is larger than 100 MB')
+    expect(existsSync(join(root, 'index.json'))).toBe(false)
+  })
+
   it('keeps the copy after the source file is deleted', async () => {
     const path = sourceFile('notes.txt', 'keep me')
     await store.save({ sourcePath: path })

@@ -32,6 +32,7 @@ export function createWebDiagnosticsApi(): Partial<PreloadApi> {
     artifacts: {
       list: () => Promise.resolve([]),
       save: unavailableArtifactAction,
+      saveContent: unavailableArtifactAction,
       rename: unavailableArtifactAction,
       setTags: unavailableArtifactAction,
       remove: unavailableArtifactAction,

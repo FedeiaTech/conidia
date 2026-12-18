@@ -7,6 +7,7 @@ import {
   artifactKindForFileName,
   normalizeArtifactTags,
   type ArtifactRecord,
+  type SaveArtifactContentInput,
   type SaveArtifactInput
 } from '../../shared/artifacts/artifact-types'
 import { writeFileAtomically } from '../filesystem/atomic-file-publication'
@@ -14,6 +15,7 @@ import { writeFileAtomically } from '../filesystem/atomic-file-publication'
 export type ArtifactStore = {
   list: () => Promise<ArtifactRecord[]>
   save: (input: SaveArtifactInput) => Promise<ArtifactRecord>
+  saveContent: (input: SaveArtifactContentInput) => Promise<ArtifactRecord>
   rename: (id: string, name: string) => Promise<ArtifactRecord>
   setTags: (id: string, tags: readonly string[]) => Promise<ArtifactRecord>
   remove: (id: string) => Promise<void>
@@ -87,43 +89,59 @@ export function createArtifactStore({
       return updated
     })
 
+  const add = (
+    input: SaveArtifactInput,
+    sizeBytes: number,
+    writeStored: (destination: string) => Promise<void>
+  ): Promise<ArtifactRecord> =>
+    serialized(async () => {
+      if (sizeBytes > ARTIFACT_MAX_FILE_BYTES) {
+        throw new Error('File is larger than 100 MB')
+      }
+      const id = newId()
+      if (!SAFE_ID.test(id)) {
+        throw new Error('Invalid artifact id')
+      }
+      const fileName = safeFileName(basename(input.sourcePath))
+      const artifact: ArtifactRecord = {
+        id,
+        name: basename(input.sourcePath),
+        fileName,
+        kind: artifactKindForFileName(fileName),
+        sizeBytes,
+        sourcePath: input.sourcePath,
+        colonyId: input.colonyId ?? null,
+        colonyName: input.colonyName ?? null,
+        agent: input.agent ?? null,
+        tags: [],
+        savedAt: now().toISOString()
+      }
+      const artifacts = await load()
+      await mkdir(join(filesDir, id), { recursive: true })
+      await writeStored(storedPath(artifact))
+      await persist([...artifacts, artifact])
+      return artifact
+    })
+
   return {
     list: async () =>
       [...(await load())].sort((left, right) => right.savedAt.localeCompare(left.savedAt)),
 
-    save: (input) =>
-      serialized(async () => {
-        const info = await stat(input.sourcePath)
-        if (!info.isFile()) {
-          throw new Error('Only files can be saved')
-        }
-        if (info.size > ARTIFACT_MAX_FILE_BYTES) {
-          throw new Error('File is larger than 100 MB')
-        }
-        const id = newId()
-        if (!SAFE_ID.test(id)) {
-          throw new Error('Invalid artifact id')
-        }
-        const fileName = safeFileName(basename(input.sourcePath))
-        const artifact: ArtifactRecord = {
-          id,
-          name: basename(input.sourcePath),
-          fileName,
-          kind: artifactKindForFileName(fileName),
-          sizeBytes: info.size,
-          sourcePath: input.sourcePath,
-          colonyId: input.colonyId ?? null,
-          colonyName: input.colonyName ?? null,
-          agent: input.agent ?? null,
-          tags: [],
-          savedAt: now().toISOString()
-        }
-        const artifacts = await load()
-        await mkdir(join(filesDir, id), { recursive: true })
-        await copyFile(input.sourcePath, storedPath(artifact))
-        await persist([...artifacts, artifact])
-        return artifact
-      }),
+    save: async (input) => {
+      const info = await stat(input.sourcePath)
+      if (!info.isFile()) {
+        throw new Error('Only files can be saved')
+      }
+      return add(input, info.size, (destination) => copyFile(input.sourcePath, destination))
+    },
+
+    saveContent: async (input) => {
+      if (typeof input.content !== 'string' || !input.sourcePath) {
+        throw new Error('Nothing to save')
+      }
+      const bytes = Buffer.from(input.content, input.encoding === 'base64' ? 'base64' : 'utf8')
+      return add(input, bytes.byteLength, (destination) => writeFile(destination, bytes))
+    },
 
     rename: (id, name) =>
       update(id, (artifact) => {
