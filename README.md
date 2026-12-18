@@ -32,7 +32,7 @@ Type checks: `pnpm run tc:web`, `pnpm run tc:node`, `pnpm run tc:cli`. Lint: `pn
 
 ## Status
 
-Version 0.1.0. Windows is the tested platform. The Add-ons catalog is coming soon.
+Windows is the tested platform. Add-ons can be installed from any plugin catalog you add by its Git address.
 
 New versions are published on the [releases page](https://github.com/FedeiaTech/conidia/releases), each with what it adds and fixes. Conidia lets you know when one is out, and installing it keeps your settings. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 

@@ -7,6 +7,19 @@ the last one (0.2.**1**). See [RELEASING.md](RELEASING.md) for how a version is 
 
 Installing a newer version keeps your settings, projects, colonies and history.
 
+## [0.4.0] - 2026-12-18
+
+### Added
+
+- **Save files from remote colonies to Artifacts.** In colonies that run on another computer (over
+  SSH or a paired Conidia server), right-click a file in the file explorer and choose **Save to
+  Artifacts**. Conidia reads the file from that computer and keeps a copy on yours, like any other
+  artifact.
+
+### Changed
+
+- Removed an unused internal file. Nothing changes for you.
+
 ## [0.3.0] - 2026-12-18
 
 ### Added
